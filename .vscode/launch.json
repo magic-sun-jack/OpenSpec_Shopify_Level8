@@ -1,0 +1,37 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  // Theme code lives in ./Motion
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "Run Shopify Theme Dev",
+      "command": "powershell -ExecutionPolicy Bypass -File \"${workspaceFolder}/scripts/shopify-dev-retry.ps1\"",
+      "cwd": "${workspaceFolder}/Motion"
+    },
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "Run Shopify Theme Dev (direct)",
+      "command": "shopify theme dev --store level8-group.myshopify.com --port 9292 --live-reload full-page --verbose",
+      "cwd": "${workspaceFolder}/Motion"
+    },
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "Pull Shopify Theme",
+      "command": "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $branch = (git branch --show-current).Trim(); shopify theme pull --store level8-group.myshopify.com -t \"Motion/$branch\"",
+      "cwd": "${workspaceFolder}/Motion"
+    },
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "Pull Shopify Theme (Mac)",
+      "command": "branch=$(git branch --show-current | tr -d '[:space:]'); shopify theme pull --store level8-group.myshopify.com -t \"Motion/$branch\"",
+      "cwd": "${workspaceFolder}/Motion"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+description: Shopify Liquid include vs render nesting rules
+globs: "Motion/**/*.liquid"
+alwaysApply: false
+---
+
+# Liquid `include` / `render` 嵌套规则
+
+主题代码位于子目录 `./Motion`。Shopify 规定：在 `{% render %}` 出来的 snippet 内部，**不能**再使用 `{% include %}`。
+
+否则页面会报错：
+
+```text
+Liquid error (...): include usage is not allowed in this context
+```
+
+## 正确做法
+
+```liquid
+{% comment %} ❌ BAD：render 出的 snippet 里再 include {% endcomment %}
+{% render 'spk-slideshow-banner' %}
+{% comment %} banner 内部：{% include 'spk-swiper-assets' %} {% endcomment %}
+
+{% comment %} ✅ GOOD：在 section/template 层 include，再 render 子 snippet {% endcomment %}
+{% if section.blocks.size > 1 %}
+  {% include 'spk-swiper-assets' %}
+{% endif %}
+{% render 'spk-slideshow-banner' %}
+```
+
+或把子资源也改成 `{% render %}`（注意 `render` 作用域隔离，父级 `assign` 不会自动共享）。
+
+## 检查清单
+
+- 新增/修改 snippet 时：若该 snippet 会被 `{% render %}` 调用，内部禁止 `{% include %}`
+- 需要跨调用共享 `assign`（如资源只加载一次）时：把 `include` 放在 **section / layout / template** 层，不要放进被 `render` 的 snippet
+- 相关先例：`Motion/sections/slideshow.liquid` + `Motion/snippets/spk-slideshow-banner.liquid` + `Motion/snippets/spk-swiper-assets.liquid`

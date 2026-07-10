@@ -1,0 +1,20 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+context: |
+  Theme storefront code lives in ./Motion
+  (Shopify theme: assets/, config/, layout/, locales/, sections/, snippets/, templates/).
+  OpenSpec planning, Cursor skills/commands, and VS Code launch scripts live at the repo root
+  (OpenSpec_Shopify_Level8). When implementing theme changes, edit files under ./Motion.
+  Store: level8-group.myshopify.com / www.level8cases.com
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

@@ -1,0 +1,2156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_VGgexY": {
+      "type": "slideshow",
+      "blocks": {
+        "image_7i6XKL": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify://products/voyageur-luggage-2-piece-set",
+            "link_text": "",
+            "text_align": "vertical-center horizontal-center",
+            "image": "shopify://shop_images/1_cd872006-670e-40ce-8dcb-b44fe80c24c4.jpg",
+            "image_mobile": "shopify://shop_images/1_caef795d-9cc3-48ff-baf2-30750f47fce8.jpg",
+            "parallax_direction": "top",
+            "overlay_opacity": 0
+          }
+        },
+        "image_mB9WK7": {
+          "type": "image",
+          "settings": {
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify://pages/sale",
+            "link_text": "",
+            "text_align": "vertical-bottom horizontal-left",
+            "image": "shopify://shop_images/independence_day_pc_banner.jpg",
+            "image_mobile": "shopify://shop_images/independence_day_sale.jpg",
+            "parallax_direction": "top",
+            "overlay_opacity": 0
+          }
+        },
+        "image_NcbgBU": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "title": "",
+            "title_size": 80,
+            "subheading": "",
+            "link": "shopify://collections/textured-luggage-series",
+            "link_text": "",
+            "text_align": "vertical-bottom horizontal-left",
+            "image": "shopify://shop_images/1_7a18a741-a47d-44bc-ada2-f587ea603e91.jpg",
+            "image_mobile": "shopify://shop_images/2_73fa36e6-9cb7-4e5d-b42b-8911692b898c.jpg",
+            "parallax_direction": "top",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_7i6XKL",
+        "image_mB9WK7",
+        "image_NcbgBU"
+      ],
+      "settings": {
+        "section_height": "natural",
+        "mobile_height": "auto",
+        "parallax": false,
+        "style": "dots",
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "lazyload_images": false,
+        "spk_swiper": true
+      }
+    },
+    "featured_collection_mn9XeP": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "BEST SELLERS",
+        "title_decorations_enable": false,
+        "title_italic": false,
+        "title_underline": false,
+        "title_icon_width": 48,
+        "title_align": "center",
+        "home_featured_products": "best-seller-level8-luggage",
+        "per_row": 3,
+        "rows": 1,
+        "view_all": true,
+        "divider": false,
+        "display_in_cart": false
+      }
+    },
+    "countdown_bJBcAM": {
+      "type": "countdown",
+      "blocks": {
+        "content_6NxwfM": {
+          "type": "content",
+          "settings": {
+            "heading": "Flash Sale Ends Soon!",
+            "heading_size": "h3",
+            "text": "",
+            "content_alignment": "center"
+          }
+        },
+        "timer_jNbm9y": {
+          "type": "timer",
+          "settings": {
+            "year": "2026",
+            "month": "04",
+            "day": "1",
+            "hour": "16",
+            "minute": "00",
+            "hide_timer": false,
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_6NxwfM",
+        "timer_jNbm9y"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media only screen and (min-width: 590px) {.index-section {margin: 16px 0 -60px; }}",
+        ".countdown__content {padding: 0;}",
+        "@media only screen and (max-width: 589px) {.index-section {margin: 0px 0; }}"
+      ],
+      "name": "t:sections.countdown.presets.countdown.name",
+      "settings": {
+        "layout": "banner",
+        "full_width": false,
+        "text_color": "#000000",
+        "background_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "lazyload_images": true
+      }
+    },
+    "advanced_content_PJ8Nm4": {
+      "type": "advanced-content",
+      "blocks": {
+        "image_Vhzm7m": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/6d57f9487ff3421188052221e9551e1f.jpg",
+            "link": "",
+            "width": "50%",
+            "alignment": "center"
+          }
+        },
+        "liquid_aemFY3": {
+          "type": "liquid",
+          "settings": {
+            "code": "<h2>Custom content</h2><p>Use this advanced section to build your own layouts or to add custom HTML, Liquid, or scripts.</p>",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "image_Vhzm7m",
+        "liquid_aemFY3"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "lazyload_images": true
+      }
+    },
+    "text_columns_DVQtUg": {
+      "type": "text-columns",
+      "blocks": {
+        "text_block_DpxVBj": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/bs2.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "title": "Voyageur Collection",
+            "text": "<p>From $259.99</p>",
+            "show_strikethrough": true,
+            "button_label": "",
+            "button_link": "https://www.level8cases.com/products/voyageur-carry-on-20?variant=45890286584031"
+          }
+        },
+        "text_block_W4GYgw": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/1_7a633385-9bc1-4f28-a88b-e88513381ed9.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "title": "Textured Luggage Set",
+            "text": "<p>From $339.99</p>",
+            "show_strikethrough": true,
+            "button_label": "",
+            "button_link": "https://www.level8cases.com/products/textured-luggage-2-piece-set?variant=41033409233052"
+          }
+        },
+        "text_block_hanCwH": {
+          "type": "text_block",
+          "settings": {
+            "enable_image": true,
+            "image": "shopify://shop_images/3_3aee8577-ec8a-45ad-9e6e-745b6144e89f.jpg",
+            "image_mask": "none",
+            "image_width": 650,
+            "title": "Hegent Carry-On",
+            "text": "<p>$239.99</p>",
+            "show_strikethrough": true,
+            "button_label": "",
+            "button_link": "https://www.level8cases.com/products/hegent-carry-on-luggage-20?variant=44474106052831?2024WZSYD3"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_DpxVBj",
+        "text_block_W4GYgw",
+        "text_block_hanCwH"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 590px) {.index-section {margin: 64px 0; } .section-header {margin-bottom: 32px; } .grid--flush-bottom > .grid__item {margin-bottom: 48px; }}",
+        "@media only screen and (max-width: 589px) {.section-header {margin-bottom: 16px; } .text-spacing {margin-bottom: 12px; } .grid--flush-bottom > .grid__item {margin-bottom: 0px; }}",
+        ".section-header {font-size: 48px; font-family: \"Libre Baskerville\"; color: rgb(34, 34, 34);}",
+        ".grid__item h5 {font-family: \"Poppins\"; font-size: 16px;}"
+      ],
+      "settings": {
+        "title": "Best Sellers",
+        "title_decorations_enable": false,
+        "title_italic": false,
+        "title_underline": false,
+        "title_left_icon": "shopify://shop_images/1_5ddc924e-dbff-4a99-ace5-1632c346c0e5.svg",
+        "title_right_icon": "shopify://shop_images/2_04e410fc-d110-42df-87f9-f54e676fe3c0.svg",
+        "title_icon_width": 44,
+        "align_text": "center",
+        "divider": false
+      }
+    },
+    "interactive_qa_modal_YAitk8": {
+      "type": "interactive-qa-modal",
+      "blocks": {
+        "qa_step_zdGykQ": {
+          "type": "qa_step",
+          "name": "step-1-3",
+          "settings": {
+            "step_id": "step-1-3",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "LEVEL8 Urban Backpack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/1768.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/level8-urban-backpack?variant=9059450912991",
+            "option_2_enable": true,
+            "option_2_label": "Atlas Laptop Backpack",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1313.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/level8-atlas-laptop-backpack-for-macbook?variant=1462457073775",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_TCdAmd": {
+          "type": "qa_step",
+          "name": "step-1-2-2",
+          "settings": {
+            "step_id": "step-1-2-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luggage Cover",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/28inch_1.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/voyageur-luggage-protective-cover",
+            "option_2_enable": true,
+            "option_2_label": "Luggage Adjustable Straps",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/luggage_straps-black_31503862-e7fa-49f5-b539-746e543cd626.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/voyageur-luggage-straps?variant=8632876171487",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_wRDVVd": {
+          "type": "qa_step",
+          "name": "step-1-2-3",
+          "settings": {
+            "step_id": "step-1-2-3",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luggage Tag",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/luggagetagbf20_50f68b65-bfe4-4e0f-aa8f-cff09c600ac4.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/luggage-tag?variant=42594525905119",
+            "option_2_enable": true,
+            "option_2_label": "Men's Crew Socks 6-Pack",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_838b7701-a1f6-492a-97b4-26358386247a.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/level8-socks?variant=44544339902687",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_L8ECAt": {
+          "type": "qa_step",
+          "name": "step-1-2-1",
+          "settings": {
+            "step_id": "step-1-2-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Packing Cube Travel Set (4 pack)",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/8_3eaad736-57dc-480c-aca1-e3d2041d0b59.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/level8-organizer-bag-set?variant=4260689248393",
+            "option_2_enable": true,
+            "option_2_label": "Element Toiletry Case",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1951-02.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/level8-element-toiletry-case?variant=45014304391391",
+            "option_3_enable": true,
+            "option_3_label": "Tyvek Tote Bag",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/2_27789614-b946-4721-93bb-2cd8dacc7fa1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/level8-t-tote-bag?variant=8047909535967"
+          }
+        },
+        "qa_step_Ec6YDq": {
+          "type": "qa_step",
+          "name": "step-1-2",
+          "settings": {
+            "step_id": "step-1-2",
+            "question": "Which travel accessories are you interested in?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Organizers",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Rectangle_2131.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-4.png",
+            "option_1_next_step": "step-1-2-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Luggage Cover",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Rectangle_2132.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-4.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-2-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Others",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/Rectangle_2133.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_15-4.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-2-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_acKDWn": {
+          "type": "qa_step",
+          "name": "step-1-1-3-3-1",
+          "settings": {
+            "step_id": "step-1-1-3-3-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Checked 28'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/40.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=41169057480860",
+            "option_2_enable": true,
+            "option_2_label": "Voyageur Checked 30'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/lQDPJwbxAC6dqyXNBdzNBLCwFeQa20b4R8oIXuexX-PkAA_1200_1500_063d2274-afbc-4d9f-9fed-ea6fca4a0e2b.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=44360866693343",
+            "option_3_enable": true,
+            "option_3_label": "Voyageur 20'' & 28'' Set",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/2028inchvoyageurset_8cce6f74-7dd5-46fd-a2db-b0591558e728.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=44044423626975"
+          }
+        },
+        "qa_step_zB8XKz": {
+          "type": "qa_step",
+          "name": "step-1-1-3-3-2",
+          "settings": {
+            "step_id": "step-1-1-3-3-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Adventure Checked 28'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/1578-05_1.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/adventurer-check-in?variant=46710376988895",
+            "option_2_enable": true,
+            "option_2_label": "Adventure Checked 28'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1578-07_1.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/adventurer-check-in?variant=46710377021663",
+            "option_3_enable": true,
+            "option_3_label": "Adventure Checked 28'' - Black",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1578-02_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/adventurer-check-in?variant=46710377054431"
+          }
+        },
+        "qa_step_ggxX4y": {
+          "type": "qa_step",
+          "name": "step-1-1-3-3",
+          "settings": {
+            "step_id": "step-1-1-3-3",
+            "question": "How do you prefer your suitcase to open?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Classic Center Opening",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Standard_Zipper_Opening.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_14-9.png",
+            "option_1_next_step": "step-1-1-3-3-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Front/Side Opening",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Quick_access_to_laptop_and_documents_adfbcc78-96c6-4fc8-9727-e018902eb510.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_13-8.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-3-3-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_YDCWd8": {
+          "type": "qa_step",
+          "name": "step-1-1-3-2-1",
+          "settings": {
+            "step_id": "step-1-1-3-2-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Checked 26'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/21_79279487-ab52-4c82-aaaa-4538b7db6dbf.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=40796082176156",
+            "option_2_enable": true,
+            "option_2_label": "Luminous Checked 24'' - Navy",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/444444444.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/elegance-20-luggage?variant=43423562105055",
+            "option_3_enable": true,
+            "option_3_label": "Hegent Checked 24'' - Black",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1_09a74188-9100-41fc-acce-af4992f8e5ea.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/hegent-check-in-luggage-24?variant=45993161883871"
+          }
+        },
+        "qa_step_8tAVkU": {
+          "type": "qa_step",
+          "name": "step-1-1-3-2-2",
+          "settings": {
+            "step_id": "step-1-1-3-2-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Adventure Checked 24'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/1577-05_1.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/adventurer-check-in?variant=46710376890591",
+            "option_2_enable": true,
+            "option_2_label": "Adventure Checked 24'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1577-07_1.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/adventurer-check-in?variant=46710376923359",
+            "option_3_enable": true,
+            "option_3_label": "Adventure Checked 24'' - Black",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1577-02_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/adventurer-check-in?variant=46710376956127"
+          }
+        },
+        "qa_step_VWVX8r": {
+          "type": "qa_step",
+          "name": "step-1-1-3-2",
+          "settings": {
+            "step_id": "step-1-1-3-2",
+            "question": "How do you prefer your suitcase to open?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Classic Center Opening",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Standard_Zipper_Opening.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_14-9.png",
+            "option_1_next_step": "step-1-1-3-2-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Front/Side Opening",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Quick_access_to_laptop_and_documents_adfbcc78-96c6-4fc8-9727-e018902eb510.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_13-8.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-3-2-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_MPDrTp": {
+          "type": "qa_step",
+          "name": "step-1-1-3-1-1",
+          "settings": {
+            "step_id": "step-1-1-3-1-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Carry On 20'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Voyageur_carry-on_yellow.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/voyageur-carry-on-20?variant=45890286584031",
+            "option_2_enable": true,
+            "option_2_label": "Voyageur Carry On 20'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_4792e21c-1a3f-4684-aa35-361ce63c01e7.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/voyageur-carry-on-20?variant=45897795567839",
+            "option_3_enable": true,
+            "option_3_label": "Luminous Carry On 20'' - Navy",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/3_73723b7c-980c-4414-949b-08c2bb279b2a.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/elegance-20-luggage?variant=42586540900575"
+          }
+        },
+        "qa_step_7PUKqN": {
+          "type": "qa_step",
+          "name": "step-1-1-3-1-2",
+          "settings": {
+            "step_id": "step-1-1-3-1-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Adventure Carry-On 20'' - Celadon",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/1576-07_1.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/voyageur-carry-on-20?variant=45897795567839",
+            "option_2_enable": true,
+            "option_2_label": "Hegent Carry-On 20'' - Navy",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_7d7e72a2-4f8a-4291-b565-df921cda8d1d.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/hegent-carry-on-luggage-20?variant=44474106085599",
+            "option_3_enable": true,
+            "option_3_label": "Road Runner Carry-On 20'' - Black",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1_0e3eca9b-36f4-425e-87cb-75d870005dcb.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/copy-of-level8-horizon-luggage-with-front-pocket-20?variant=36822244851868"
+          }
+        },
+        "qa_step_bRwTcL": {
+          "type": "qa_step",
+          "name": "step-1-1-3-1",
+          "settings": {
+            "step_id": "step-1-1-3-1",
+            "question": "How do you prefer your suitcase to open?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Classic Center Opening",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Standard_Zipper_Opening.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_14-9.png",
+            "option_1_next_step": "step-1-1-3-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Front/Side Opening",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Quick_access_to_laptop_and_documents_adfbcc78-96c6-4fc8-9727-e018902eb510.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_13-8.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-3-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_FFEcUJ": {
+          "type": "qa_step",
+          "name": "step-1-1-3",
+          "settings": {
+            "step_id": "step-1-1-3",
+            "question": "How long are your typical trips?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "1–3 days",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/car_1_aa5b191e-b609-4168-aa9c-8711b019d791.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-5.png",
+            "option_1_next_step": "step-1-1-3-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "4–7 days",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/train_1.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-5.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-3-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Over a week",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/plane_1.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_15-5.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-1-3-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_gFbQF9": {
+          "type": "qa_step",
+          "name": "step-1-1-2-2-1",
+          "settings": {
+            "step_id": "step-1-1-2-2-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luminous 20'' & 24'' set",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/texturedsetnavy.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/textured-luggage-2-piece-set?variant=43423759106271",
+            "option_2_enable": true,
+            "option_2_label": "Luminous 20'' & 28'' set",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Textured-2028_a868770d-13db-4d93-9d92-761faceb90e5.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/textured-luggage-2-piece-set?variant=42989043482847",
+            "option_3_enable": true,
+            "option_3_label": "Luminous Textured 3 Piece Set",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/textured3pcs_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/textured-luggage-set-3pcs?variant=42747051180255"
+          }
+        },
+        "qa_step_xtehzF": {
+          "type": "qa_step",
+          "name": "step-1-1-2-2-2",
+          "settings": {
+            "step_id": "step-1-1-2-2-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur 20'' & 26'' Set",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/2026inchvoyageurset.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/voyageur-luggage-2-piece-set?variant=44093298311391",
+            "option_2_enable": true,
+            "option_2_label": "Voyageur 20'' & 28'' Set",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/voyageursetnavy_c6edf2b3-9c6a-4724-be02-bf6e5d85682e.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/voyageur-luggage-2-piece-set?variant=44256284180703",
+            "option_3_enable": true,
+            "option_3_label": "Voyageur 20'' & 30'' Set",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/2_f6615d0e-64ab-4054-8457-6a50eeeb99b5.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/voyageur-luggage-2-piece-set?variant=46101448622303"
+          }
+        },
+        "qa_step_LGGzTX": {
+          "type": "qa_step",
+          "name": "step-1-1-2-2",
+          "settings": {
+            "step_id": "step-1-1-2-2",
+            "question": "What’s your preferred suitcase style?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Elegant and Smooth",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Elegant_smooth_41c08529-722a-4c86-bdca-ea96f75e4018.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_14-6.png",
+            "option_1_next_step": "step-1-1-2-2-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Wide handle and Color-block",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Wide_handle_and_Color-block_39f3d9d9-e36e-4ca0-9b27-8cbc23ab67ca.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_13-6.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2-2-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_6irUqx": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-3-1",
+          "settings": {
+            "step_id": "step-1-1-2-1-3-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Checked 28'' - Navy",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/41_ba5befbc-ec9c-4350-87d6-5ce2e1380911.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=41169057513628",
+            "option_2_enable": true,
+            "option_2_label": "Voyageur Checked 30'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/lQDPJwbxAC6dqyXNBdzNBLCwFeQa20b4R8oIXuexX-PkAA_1200_1500_063d2274-afbc-4d9f-9fed-ea6fca4a0e2b.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=44360866693343",
+            "option_3_enable": true,
+            "option_3_label": "Adventure Checked 28'' - Yellowblack",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1578-05_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/adventurer-check-in?variant=46710376988895"
+          }
+        },
+        "qa_step_Eepqw8": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-3-2",
+          "settings": {
+            "step_id": "step-1-1-2-1-3-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luminous Checked 28\" - Black",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/2_12b447fb-6d39-4eb1-a6f3-f6017ea355a5_1.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/elegance-trunk-luggage-28?variant=37568785252508",
+            "option_2_enable": true,
+            "option_2_label": "Luminous Checked 28\" - Navy",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/2_bf5e89ac-ad87-445d-962e-e3ec63076edc.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/elegance-trunk-luggage-28?variant=37568785285276",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_RMDXEA": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-3",
+          "settings": {
+            "step_id": "step-1-1-2-1-3",
+            "question": "What’s your preferred suitcase style?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Wide handle and Color-block",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Wide_handle_and_Color-block_39f3d9d9-e36e-4ca0-9b27-8cbc23ab67ca.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-6.png",
+            "option_1_next_step": "step-1-1-2-1-3-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Elegant, smooth and colorful",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Elegant_smooth_41c08529-722a-4c86-bdca-ea96f75e4018.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-6.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2-1-3-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_yQHzUt": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-2-2",
+          "settings": {
+            "step_id": "step-1-1-2-1-2-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luminous Checked 24'' - Navy",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/444444444.png",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/elegance-luggage-24?variant=43710248747231",
+            "option_2_enable": true,
+            "option_2_label": "Hegent Checked 24'' - Black",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_09a74188-9100-41fc-acce-af4992f8e5ea.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/hegent-check-in-luggage-24?variant=45993161883871",
+            "option_3_enable": true,
+            "option_3_label": "Luminous Checked 24'' - Grey",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1111111111111111.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/elegance-luggage-24?variant=29204704264303"
+          }
+        },
+        "qa_step_8RPgcw": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-2-1",
+          "settings": {
+            "step_id": "step-1-1-2-1-2-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Checked 26'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/21_79279487-ab52-4c82-aaaa-4538b7db6dbf.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=40796082176156",
+            "option_2_enable": true,
+            "option_2_label": "Adventure Checked 24'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1577-07_1.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/adventurer-check-in?variant=46710376923359",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_tmXKMx": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-2",
+          "settings": {
+            "step_id": "step-1-1-2-1-2",
+            "question": "What’s your preferred suitcase style?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Wide handle and Color-block",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Wide_handle_and_Color-block_39f3d9d9-e36e-4ca0-9b27-8cbc23ab67ca.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-6.png",
+            "option_1_next_step": "step-1-1-2-1-2-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Elegant, smooth and colorful",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Elegant_smooth_41c08529-722a-4c86-bdca-ea96f75e4018.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-6.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2-1-2-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_ETkC6n": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-1-1",
+          "settings": {
+            "step_id": "step-1-1-2-1-1-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Carry On 20'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Voyageur_carry-on_yellow.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/voyageur-carry-on-20?variant=45890286584031",
+            "option_2_enable": true,
+            "option_2_label": "Adventure Carry-On 20'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1576-07_1.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/adventure-carry-on-20?variant=46573106200799",
+            "option_3_enable": true,
+            "option_3_label": "Creator Carry-on 20'' - Grey",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/06_daba4e11-fe85-4cc5-a1c8-1d65ad6bd689.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/creator-carry-on-20?variant=46620458254559"
+          }
+        },
+        "qa_step_HJHE9j": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-1-2",
+          "settings": {
+            "step_id": "step-1-1-2-1-1-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luminous Carry-On 20'' - Black",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/20-1.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/elegance-20-luggage?variant=37728228868252",
+            "option_2_enable": true,
+            "option_2_label": "Hegent Carry-On Luggage 20''- Navy",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_7d7e72a2-4f8a-4291-b565-df921cda8d1d.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/hegent-carry-on-luggage-20?variant=44474106085599",
+            "option_3_enable": true,
+            "option_3_label": "Gibraltar Carry-On Luggage - Silver",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/aluminumsilver_fd88d170-88cc-4ba1-a35c-ac8f4a47c47b.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/new-level8-gibraltar-full-aluminum-carry-on-luggage-20?variant=36683286315164"
+          }
+        },
+        "qa_step_4wynJM": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1-1",
+          "settings": {
+            "step_id": "step-1-1-2-1-1",
+            "question": "What’s your preferred suitcase style?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Wide handle and color-block",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Wide_handle_and_Color-block_39f3d9d9-e36e-4ca0-9b27-8cbc23ab67ca.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-6.png",
+            "option_1_next_step": "step-1-1-2-1-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Elegant and Fresh",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Elegant_smooth_41c08529-722a-4c86-bdca-ea96f75e4018.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-6.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2-1-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "Fresh and feminine",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/Rectangle_2134_2x_64200f4f-6501-4cf5-b0e1-7e14da1273b2.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_15-2.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-1-2-1-1-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_T9JGPX": {
+          "type": "qa_step",
+          "name": "step-1-1-2-1",
+          "settings": {
+            "step_id": "step-1-1-2-1",
+            "question": "How long are your typical trips?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "1–3 days",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/car_1_aa5b191e-b609-4168-aa9c-8711b019d791.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-5.png",
+            "option_1_next_step": "step-1-1-2-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "4–7 days",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/train_1.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-5.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Over a week",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/plane_1.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_15-5.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-1-2-1-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_JXxRgB": {
+          "type": "qa_step",
+          "name": "step-1-1-1-3-1",
+          "settings": {
+            "step_id": "step-1-1-1-3-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Checked 28'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/40.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=41169057480860",
+            "option_2_enable": true,
+            "option_2_label": "Adventure Checked 28'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1578-07_1.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/adventure-carry-on-20?variant=46573106594015",
+            "option_3_enable": true,
+            "option_3_label": "Voyageur 20'' & 28'' Set",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/2028inchvoyageurset.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/voyageur-luggage-2-piece-set?variant=43962847559903"
+          }
+        },
+        "qa_step_CCPjJN": {
+          "type": "qa_step",
+          "name": "step-1-1-1-3-2",
+          "settings": {
+            "step_id": "step-1-1-1-3-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luminous Checked 28'' - Black",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/tiny_-28_1_a060d52a-969f-481e-9767-6bb50ddc5968.png",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/elegance-trunk-luggage-28?variant=37568785252508",
+            "option_2_enable": true,
+            "option_2_label": "Adventure Checked 28''- Yellowblack",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1578-05_1.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/adventure-carry-on-20?variant=46573106561247",
+            "option_3_enable": true,
+            "option_3_label": "Luminous Textured 3 Piece Set",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/textured3pcs_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/textured-luggage-set-3pcs?variant=7632560750815"
+          }
+        },
+        "qa_step_7DYxTa": {
+          "type": "qa_step",
+          "name": "step-1-1-1-3",
+          "settings": {
+            "step_id": "step-1-1-1-3",
+            "question": "What’s more important to you for business trips?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Wide handle and Color-block",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Wide_handle_and_Color-block.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-6.png",
+            "option_1_next_step": "step-1-1-1-3-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Elegant and Smooth",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Elegant_smooth.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-6.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-1-3-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_rT6mCP": {
+          "type": "qa_step",
+          "name": "step-1-1-1-2-1",
+          "settings": {
+            "step_id": "step-1-1-1-2-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Voyageur Checked 26'' - Yellowblack",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/21_79279487-ab52-4c82-aaaa-4538b7db6dbf.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=40796082176156",
+            "option_2_enable": true,
+            "option_2_label": "Voyageur Checked 26'' - Celadon",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_78e8dbfa-7e0b-4268-9782-443c3eb027c4.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/large-luggage-with-wide-handle-level8-voyageur?variant=46084874535135",
+            "option_3_enable": true,
+            "option_3_label": "Adventure Checked 24'' - Yellowblack",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1577-05_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/adventure-carry-on-20?variant=46573106397407"
+          }
+        },
+        "qa_step_ia6BPC": {
+          "type": "qa_step",
+          "name": "step-1-1-1-2-2",
+          "settings": {
+            "step_id": "step-1-1-1-2-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Luminous Checked 24'' - Black",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/2222222222.png",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/elegance-20-luggage?variant=37729326235804",
+            "option_2_enable": true,
+            "option_2_label": "Luminous Checked 24'' - Grey",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1111111111111111.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/elegance-20-luggage?variant=37729323024540",
+            "option_3_enable": true,
+            "option_3_label": "Adventure Checked 24'' - Yellowblack",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1577-05_1.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/adventure-carry-on-20?variant=46573106397407"
+          }
+        },
+        "qa_step_kLhdmy": {
+          "type": "qa_step",
+          "name": "step-1-1-1-2-3",
+          "settings": {
+            "step_id": "step-1-1-1-2-3",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Hegent Check-In Luggage 24'' - Black",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/1_09a74188-9100-41fc-acce-af4992f8e5ea.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/hegent-check-in-luggage-24?variant=45993161883871",
+            "option_2_enable": true,
+            "option_2_label": "Hegent Check-In Luggage 24'' - Grey",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/1_ef4d397a-5ce0-4966-99ed-4d3584674ed0.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/hegent-check-in-luggage-24?variant=45993161949407",
+            "option_3_enable": true,
+            "option_3_label": "Hegent Check-In Luggage 24'' - Navy",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1_6ea9216e-f1a2-4a57-8f22-712d32149da3.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/hegent-check-in-luggage-24?variant=45993161916639"
+          }
+        },
+        "qa_step_XDRjYU": {
+          "type": "qa_step",
+          "name": "step-1-1-1-1-2",
+          "settings": {
+            "step_id": "step-1-1-1-1-2",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Hegent Carry-On Luggage 20''- Navy",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/1_7d7e72a2-4f8a-4291-b565-df921cda8d1d.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/hegent-carry-on-luggage-20?variant=44474106085599",
+            "option_2_enable": true,
+            "option_2_label": "Gibraltar Aluminum Carry-On 20” - Silver",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/aluminumsilver_fd88d170-88cc-4ba1-a35c-ac8f4a47c47b.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/new-level8-gibraltar-full-aluminum-carry-on-luggage-20?variant=36683286315164",
+            "option_3_enable": true,
+            "option_3_label": "Captain Aluminum Pro Carry-On 20'' -Black",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/1_dd54a7e1-5537-45fc-a643-21906e4e840c.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/captain-full-aluminum-carry-on-20?variant=44084808745183"
+          }
+        },
+        "qa_step_dVUemN": {
+          "type": "qa_step",
+          "name": "step-1-1-1-1-1",
+          "settings": {
+            "step_id": "step-1-1-1-1-1",
+            "question": "Here are some products we think you'll love!",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Road Runner Carry-On 20''- Navy",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/road_runner_carry_on_navy.jpg",
+            "option_1_next_step": "",
+            "option_1_product_url": "/products/copy-of-level8-horizon-luggage-with-front-pocket-20?variant=36822267527324",
+            "option_2_enable": true,
+            "option_2_label": "Road Runner Pro Carry-On 20''- Black",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/profrontpocketblack_78ee6f8e-1ae5-4499-b098-e077e5b02b67.jpg",
+            "option_2_image_external": "",
+            "option_2_next_step": "",
+            "option_2_product_url": "/products/carry-on-road-runner-pro",
+            "option_3_enable": true,
+            "option_3_label": "Creator Carry-on 20''- Grey",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/5_d13d5e6d-6eb2-454c-9084-0ea41bb8f921.jpg",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": "/products/creator-carry-on-20?variant=46620458254559"
+          }
+        },
+        "qa_step_icXmt4": {
+          "type": "qa_step",
+          "name": "step-1-1-1-2",
+          "settings": {
+            "step_id": "step-1-1-1-2",
+            "question": "What’s more important to you for business trips?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Wide handle and Color-block",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Wide_handle_and_Color-block.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-6.png",
+            "option_1_next_step": "step-1-1-1-2-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Elegant and Smooth",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Elegant_smooth.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-6.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-1-2-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Durability and zipperless design",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/Premium_material_and_zipperless_design_2.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_14-8.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-1-1-2-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_C7whAN": {
+          "type": "qa_step",
+          "name": "step-1-1-1-1",
+          "settings": {
+            "step_id": "step-1-1-1-1",
+            "question": "What matters most to you on business trips?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Quick access to laptop and documents",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Quick_access_to_laptop_and_documents.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-8.png",
+            "option_1_next_step": "step-1-1-1-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Premium material and zipperless design",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Premium_material_and_zipperless_design.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-8.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-1-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_ckRa9Q": {
+          "type": "qa_step",
+          "name": "step-1-1-1",
+          "settings": {
+            "step_id": "step-1-1-1",
+            "question": "What suitcase size do you usually prefer?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Carry-on",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Carry-on.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-3.png",
+            "option_1_next_step": "step-1-1-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Medium",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Medium.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-3.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Large trunk",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/Large.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_15-3.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-1-1-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_8x6znC": {
+          "type": "qa_step",
+          "name": "step-1-1-2",
+          "settings": {
+            "step_id": "step-1-1-2",
+            "question": "Who do you usually travel with?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Alone or with friends",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Alone_or_with_friends.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13-9.png",
+            "option_1_next_step": "step-1-1-2-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "With family",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/With_family.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14-10.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2-2",
+            "option_2_product_url": "",
+            "option_3_enable": false,
+            "option_3_label": "",
+            "option_3_alt": "",
+            "option_3_image_external": "",
+            "option_3_next_step": "",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_DNDTqV": {
+          "type": "qa_step",
+          "name": "step-1",
+          "settings": {
+            "step_id": "step-1",
+            "question": "What are you shopping for today?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Suitcase",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Suitcase.png",
+            "option_1_image_mobile": "shopify://shop_images/Group_13.png",
+            "option_1_next_step": "step-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Accessories",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Accessories.png",
+            "option_2_image_mobile": "shopify://shop_images/Group_14_39c3bf3f-ca4a-463b-93eb-44c91b89e617.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Laptop Backpacks",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/Backpack_b31d86db-1bdc-4ae5-ba2f-18efd0b18560.png",
+            "option_3_image_mobile": "shopify://shop_images/Group_15_770a8ad0-72fd-414b-bbc3-27a14f2d5e2b.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-3",
+            "option_3_product_url": ""
+          }
+        },
+        "qa_step_kAEBLm": {
+          "type": "qa_step",
+          "name": "step-1-1",
+          "settings": {
+            "step_id": "step-1-1",
+            "question": "What’s your main reason for traveling?",
+            "options_layout": "default",
+            "option_1_enable": true,
+            "option_1_label": "Business trips or work travel",
+            "option_1_alt": "",
+            "option_1_image": "shopify://shop_images/Business_trips_or_work_travel.png",
+            "option_1_next_step": "step-1-1-1",
+            "option_1_product_url": "",
+            "option_2_enable": true,
+            "option_2_label": "Vacations or family trips",
+            "option_2_alt": "",
+            "option_2_image": "shopify://shop_images/Vacations_or_family_trips.png",
+            "option_2_image_external": "",
+            "option_2_next_step": "step-1-1-2",
+            "option_2_product_url": "",
+            "option_3_enable": true,
+            "option_3_label": "Adventures or unique travel experiences",
+            "option_3_alt": "",
+            "option_3_image": "shopify://shop_images/Adventures_or_unique_travel_experiences.png",
+            "option_3_image_external": "",
+            "option_3_next_step": "step-1-1-3",
+            "option_3_product_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "qa_step_zdGykQ",
+        "qa_step_TCdAmd",
+        "qa_step_wRDVVd",
+        "qa_step_L8ECAt",
+        "qa_step_Ec6YDq",
+        "qa_step_acKDWn",
+        "qa_step_zB8XKz",
+        "qa_step_ggxX4y",
+        "qa_step_YDCWd8",
+        "qa_step_8tAVkU",
+        "qa_step_VWVX8r",
+        "qa_step_MPDrTp",
+        "qa_step_7PUKqN",
+        "qa_step_bRwTcL",
+        "qa_step_FFEcUJ",
+        "qa_step_gFbQF9",
+        "qa_step_xtehzF",
+        "qa_step_LGGzTX",
+        "qa_step_6irUqx",
+        "qa_step_Eepqw8",
+        "qa_step_RMDXEA",
+        "qa_step_yQHzUt",
+        "qa_step_8RPgcw",
+        "qa_step_tmXKMx",
+        "qa_step_ETkC6n",
+        "qa_step_HJHE9j",
+        "qa_step_4wynJM",
+        "qa_step_T9JGPX",
+        "qa_step_JXxRgB",
+        "qa_step_CCPjJN",
+        "qa_step_7DYxTa",
+        "qa_step_rT6mCP",
+        "qa_step_ia6BPC",
+        "qa_step_kLhdmy",
+        "qa_step_XDRjYU",
+        "qa_step_dVUemN",
+        "qa_step_icXmt4",
+        "qa_step_C7whAN",
+        "qa_step_ckRa9Q",
+        "qa_step_8x6znC",
+        "qa_step_DNDTqV",
+        "qa_step_kAEBLm"
+      ],
+      "disabled": true,
+      "name": "Interactive QA modal",
+      "settings": {
+        "trigger_label": "FIND YOURS",
+        "intro_background_image": "shopify://shop_images/Rectangle_2148.png",
+        "modal_title": "What are you shopping for today?",
+        "initial_step_id": "step-1",
+        "back_label": "Go back",
+        "close_label": "Close dialog",
+        "empty_state": "Configure at least one option for this question to display choices.",
+        "missing_step_message": "We could not find the next question. Please review the configuration.",
+        "bottom_button_enable": false,
+        "bottom_button_label": "View all products",
+        "bottom_button_url": ""
+      }
+    },
+    "rich_button_RnF7HG": {
+      "type": "rich-button",
+      "blocks": {
+        "button_gCTxYg": {
+          "type": "button",
+          "settings": {
+            "link": "shopify://collections/best-seller-level8-luggage",
+            "link_text": "DISCOVER MORE"
+          }
+        }
+      },
+      "block_order": [
+        "button_gCTxYg"
+      ],
+      "custom_css": [
+        ".spk-button {margin-top: -40px; padding-bottom: 20px;}",
+        ".theme-block {padding: 20px 0 8px; margin-bottom: 48px;}",
+        ".spk-button .rte a.discover-more-btn {padding: 14px 40px;}"
+      ],
+      "settings": {
+        "align_text": "center"
+      }
+    },
+    "text_and_image_WPjYmJ": {
+      "type": "text-and-image",
+      "custom_css": [
+        "@media only screen and (max-width: 589px) {h3 {font-size: 20px; } .feature-row-wrapper .feature-row__images {padding-top: 48px; } .feature-row--50 .feature-row__images {padding-left: 0px; padding-right: 0px; } .feature-row__text {padding-top: 16px; } .feature-row__text .btn {margin-top: 20px; }}",
+        ".subheading {font-size: 14px;}",
+        ".color-565656 {color: #565656; font-size: 14px;}",
+        ".color-565656 p {color: #565656; font-size: 14px;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/adventure_in_the_homepage.jpg",
+        "image_mask": "none",
+        "image2_mask": "square",
+        "subtitle": "LEVEL8 Finely Crafted With",
+        "title": "Adventure Top-opening Luggage",
+        "text": "<p>The Adventure Series redefines travel with its innovative top-opening design, offering effortless access and unparalleled deep-packing capacity. We've made sure our products are designed to promote the sense of intelligence, confidence, and maturity along with excellence in functionality.</p>",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://products/adventure-carry-on-20",
+        "button_style": "secondary",
+        "align_text": "left",
+        "image_width": "50",
+        "layout": "left",
+        "divider": false,
+        "top_padding": true,
+        "bottom_padding": true,
+        "lazyload_images": true
+      }
+    },
+    "text_and_image_QYHBQC": {
+      "type": "text-and-image",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/hegent_carryon_black_navy.jpg",
+        "image_mask": "none",
+        "image2_mask": "square",
+        "subtitle": "LEVEL8 Finely Crafted With",
+        "title": "Hegent Zipperless Luggage",
+        "text": "<p>The frame is crafted from Aerospace-grade aluminum magnesium alloy. We've made sure our products are designed to promote the sense of intelligence, confidence, and maturity along with excellence in functionality.</p>",
+        "button_label": "SHOP NOW",
+        "button_link": "https://www.level8cases.com/products/hegent-carry-on-luggage-20?variant=44474106052831?24WZSYE1",
+        "button_style": "secondary",
+        "align_text": "left",
+        "image_width": "50",
+        "layout": "left",
+        "divider": false,
+        "top_padding": true,
+        "bottom_padding": true,
+        "lazyload_images": true
+      }
+    },
+    "17540338021f8b0117": {
+      "type": "apps",
+      "blocks": {
+        "firework_shoppable_video_ugc_firework_embed_nKgyJT": {
+          "type": "shopify://apps/firework-shoppable-video-ugc/blocks/firework-embed/347a2e4c-f5cb-410d-8354-490d1e80558c",
+          "settings": {
+            "channel": "level8",
+            "playlist": "5R7kPA",
+            "layout": "player_deck",
+            "embedtitle": "",
+            "titlealignment": "center",
+            "embedtitlesize": 20,
+            "size": "large",
+            "player_placement": "bottom-right",
+            "hashtag": "",
+            "pip": true,
+            "enable_seo": true
+          }
+        }
+      },
+      "block_order": [
+        "firework_shoppable_video_ugc_firework_embed_nKgyJT"
+      ],
+      "custom_css": [],
+      "settings": {
+        "full_width": false,
+        "space_around": true
+      }
+    },
+    "hotspots_MAza3h": {
+      "type": "hotspots",
+      "blocks": {
+        "paragraph_AmqtQD": {
+          "type": "paragraph",
+          "settings": {
+            "subheading": "Meet our reddotaward annual winnerLEVEL8 Finely Crafted With",
+            "heading": "Gibraltar Aluminum Luggage",
+            "content": "<p>It is made with Aerospace-grade aluminum magnesium alloy. We've made sure our products are designed to promote the sense of intelligence, confidence, and maturity along with excellence in functionality.</p>",
+            "button_text": "SHOP NOW",
+            "button_link": "https://www.level8cases.com/products/new-level8-gibraltar-full-aluminum-carry-on-luggage-20?24WZSYE1",
+            "vertical": 50,
+            "horizontal": 50
+          }
+        }
+      },
+      "block_order": [
+        "paragraph_AmqtQD"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "heading_size": "h3",
+        "heading_position": "center",
+        "image": "shopify://shop_images/6d57f9487ff3421188052221e9551e1f.jpg",
+        "indent_image": true,
+        "image_position": "left",
+        "hotspot_style": "bag",
+        "hotspot_color": "#000000",
+        "lazyload_images": true
+      }
+    },
+    "advanced_content_H6qXQP": {
+      "type": "advanced-content",
+      "blocks": {
+        "liquid_9pfyCt": {
+          "type": "liquid",
+          "settings": {
+            "code": "<script async type=\"text/javascript\" src=\"//asset.fwcdn3.com/js/embed-feed.js\"></script>\n<fw-embed-feed\n      channel=\"level8\"\n      playlist=\"oQBlxX\"\n      mode=\"row\"\n      open_in=\"default\"\n      max_videos=\"0\"\n      placement=\"middle\"\n      player_placement=\"bottom-right\"                                         \nmuted=\"true\"\nstyle=\"--fw-thumbnail-font-size:15px\">\n</fw-embed-feed>",
+            "width": "100%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_9pfyCt"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "lazyload_images": true
+      }
+    },
+    "featured_collection_dYBpqU": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".grid-overflow-wrapper {padding-bottom: unset;}",
+        ".grid-product__title {font-size: 16px; margin-bottom: 20px;}",
+        ".grid-product__colors {display: none;}",
+        "@media only screen and (min-width: 590px) {.index-section {margin-bottom: 48px; margin: 64px 0 24px; } .section-header {margin-bottom: 32px; }}",
+        "@media only screen and (max-width: 589px) {.index-section {margin-bottom: 48px; } .index-section {margin: 64px 0 24px; } .section-header {margin-bottom: 16px; }}"
+      ],
+      "settings": {
+        "title": "TRENDS",
+        "title_decorations_enable": false,
+        "title_italic": false,
+        "title_underline": false,
+        "title_left_icon": "shopify://shop_images/2.svg",
+        "title_right_icon": "shopify://shop_images/cfc9b62e2c3e4040f3bdd2bb66f23303.svg",
+        "title_icon_width": 44,
+        "title_align": "center",
+        "home_featured_products": "best-sellers-level8-luggage",
+        "per_row": 4,
+        "rows": 1,
+        "view_all": false,
+        "divider": false,
+        "display_in_cart": false
+      }
+    },
+    "text_with_icons_jCQe6F": {
+      "type": "text-with-icons",
+      "blocks": {
+        "text_block_DbnREC": {
+          "type": "text_block",
+          "settings": {
+            "icon": "spk-shield",
+            "title": "Limited lifetime warranty",
+            "text": "<p>Each suitcase comes with a limited lifetime warranty</p><h6><a href=\"/pages/warranty\" title=\"Warranty\">Read More</a></h6>"
+          }
+        },
+        "text_block_WmhN6w": {
+          "type": "text_block",
+          "settings": {
+            "icon": "spk-bag",
+            "title": "Fast shipping",
+            "text": "<p>Worldwide express shipping within just 7 business days</p><h6><a href=\"/pages/shipping\" title=\"Shipping\">Read More</a></h6>"
+          }
+        },
+        "text_block_bCD3nU": {
+          "type": "text_block",
+          "settings": {
+            "icon": "spk-return",
+            "title": "Easy Returns",
+            "text": "<p>Feel free to contact customer service & follow the return instruction</p><h6><a href=\"/pages/return-policy\" title=\"Return\">Read More</a></h6>"
+          }
+        },
+        "text_block_zVKwpK": {
+          "type": "text_block",
+          "settings": {
+            "icon": "spk-plane",
+            "title": "Cleared To Fly",
+            "text": "<p>Durable luggage tailored to fit most airplane cabins seamlessly</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_block_DbnREC",
+        "text_block_WmhN6w",
+        "text_block_bCD3nU",
+        "text_block_zVKwpK"
+      ],
+      "custom_css": [],
+      "settings": {
+        "title": "",
+        "align_text": "center",
+        "desktop_columns_per_row": 4,
+        "icon_color": "#000000",
+        "button_label": "",
+        "button_link": "",
+        "divider": false
+      }
+    },
+    "hero_video_XaKWef": {
+      "type": "hero-video",
+      "custom_css": [
+        ".animation-contents {padding-bottom: 10px;}",
+        ".hero__subtitle .animation-contents {font-size: 14px;}",
+        ".hero__link .animation-contents a {font-size: 14px; font-family: Poppins;}",
+        ".btn--inverse {border-width: 1px;}",
+        ".hero {margin-top: 6.4rem;}",
+        "@media (max-width: 767px) {.hero {margin-top: 1rem; }}"
+      ],
+      "settings": {
+        "title": "Pack. Set. Journey",
+        "title_size": 40,
+        "subheading": "Find the perfect luggage set for your new getaway",
+        "link_text": "SHOP NOW",
+        "link": "shopify://collections/cheap-luggage-travel-sets",
+        "text_align": "vertical-center horizontal-center",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/3e0663114bb34f0f8ecf63e20131926f.mp4",
+        "autoplay": true,
+        "overlay_opacity": 0,
+        "section_height": "650px",
+        "mobile_height": "500px"
+      }
+    },
+    "editorial_reviews_F7cteT": {
+      "type": "editorial-reviews",
+      "blocks": {
+        "text_slide_wnDy3e": {
+          "type": "text_slide",
+          "settings": {
+            "slide_title": "LEVEL 8",
+            "slide_content": "As seen on Condé Nast Traveler",
+            "slide_content2": "“The best luggage brands of 2025”",
+            "slide_link": "https://www.cntravellerme.com/gallery/best-luggage-brands-2025-tested-by-our-travel-editors"
+          }
+        },
+        "text_slide_GiXfq9": {
+          "type": "text_slide",
+          "settings": {
+            "slide_title": "LEVEL 8",
+            "slide_content": "As seen on Forbes",
+            "slide_content2": "“The best trunk luggage to haul clothing, cargo and more on long trips”",
+            "slide_link": "https://www.forbes.com/sites/forbes-personal-shopper/article/best-trunk-luggage"
+          }
+        },
+        "text_slide_kNxLTa": {
+          "type": "text_slide",
+          "settings": {
+            "slide_title": "LEVEL 8",
+            "slide_content": "As seen on CBS News",
+            "slide_content2": "\"The best luggage for 2024\"",
+            "slide_link": "https://www.cbsnews.com/miami/essentials/best-luggage/?intcid=CNM-00-10abd1h"
+          }
+        },
+        "text_slide_RKDGfj": {
+          "type": "text_slide",
+          "settings": {
+            "slide_title": "LEVEL 8",
+            "slide_content": "As seen on Pack Hacker",
+            "slide_content2": "\"The best aluminum luggage worth the splurge\"",
+            "slide_link": "https://www.packhacker.com/blog/general/best-aluminum-luggage/#item-4"
+          }
+        }
+      },
+      "block_order": [
+        "text_slide_wnDy3e",
+        "text_slide_GiXfq9",
+        "text_slide_kNxLTa",
+        "text_slide_RKDGfj"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 590px) {.index-section {margin: 0; }}",
+        "@media only screen and (max-width: 589px) {.index-section {margin: 0; }}"
+      ],
+      "name": "Editorial reviews",
+      "settings": {
+        "title": "",
+        "section_title_size": 32,
+        "section_title_color": "#1c1d1d",
+        "section_title_spacing": 30,
+        "container_width": 2400,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "color_background": "#f7f4f1",
+        "color_text": "#1c1d1d",
+        "card_background": "#ffffff",
+        "card_shadow": "0 4px 20px rgba(0,0,0,0.1)",
+        "border_radius": 8,
+        "slide_padding": 32,
+        "text_align": "center",
+        "title_size": 24,
+        "title_weight": "600",
+        "title_spacing": 32,
+        "content_line_height": 1.4,
+        "content_spacing": 20,
+        "button_size": 40,
+        "button_background": "#ffffff",
+        "button_hover_background": "#f0f0f0",
+        "button_border": "#e0e0e0",
+        "button_color": "#333333",
+        "progress_segment_width": 24,
+        "progress_segment_height": 4,
+        "progress_segment_gap": 8,
+        "progress_segment_inactive": "#e0e0e0",
+        "progress_segment_active": "#333333",
+        "progress_margin": 15,
+        "progress_gap": 20,
+        "autoplay": false,
+        "autoplay_delay": 1000,
+        "transition_duration": 500
+      }
+    },
+    "testimonials_rTCYKm": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_mwB4yw": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>Lightweight. Love it and can pack into all of the corners.Heard about Level8 from \"Travel Tips by Laurie\" and bought 3 different carry ons. I'm so impressed by this one.</p>",
+            "author": "Joel Constantz",
+            "author_info": ""
+          }
+        },
+        "testimonial_eiwKPy": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>Just got back from 2 weeks in Europe. The wheels made it through the sidewalks of Venice and Florence with flying colors! Excellent luggage.</p>",
+            "author": "Shane Haffman",
+            "author_info": ""
+          }
+        },
+        "testimonial_m6RtUz": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>Just bought mine, and it arrived! Haven’t used it, but it is super roomy, love wide handle and trunk style!</p>",
+            "author": "Ramy Morsy",
+            "author_info": ""
+          }
+        },
+        "testimonial_cFyGeJ": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>Hubby and I used ours for the first time last week. I bet he said” I love these bags”at least 3 times a day!! They worked beautifully!</p>",
+            "author": "Annette Abbott",
+            "author_info": ""
+          }
+        },
+        "testimonial_qJQtJ7": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>The checked piece with central handle is quite interesting. Flying soon so can't wait to use! Carry on first as short hop island to island. Awesome！</p>",
+            "author": "Phil Tong",
+            "author_info": ""
+          }
+        },
+        "testimonial_3MWUiU": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>Absolutely！ My yellow/black 26\" voyager case used it several times now and its been my best traveling buddy.</p>",
+            "author": "Lucy Cooper",
+            "author_info": ""
+          }
+        },
+        "testimonial_UgEqMC": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>Six months in and it's doing really well having coped with some pretty rough treatment. I would certainly recommend it.</p>",
+            "author": "Paul Parker",
+            "author_info": ""
+          }
+        },
+        "testimonial_4Fddpm": {
+          "type": "testimonial",
+          "settings": {
+            "icon": "5-stars",
+            "testimonial": "<p>I travel for work constantly and this suitcase is a great help. Great maneuverability, very easy to pack and the lock is fairly discreet with no real issue so far. Good product, i enjoy it. Hopefully you will too!</p>",
+            "author": "Yvette Viterbo-Mateo",
+            "author_info": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_mwB4yw",
+        "testimonial_eiwKPy",
+        "testimonial_m6RtUz",
+        "testimonial_cFyGeJ",
+        "testimonial_qJQtJ7",
+        "testimonial_3MWUiU",
+        "testimonial_UgEqMC",
+        "testimonial_4Fddpm"
+      ],
+      "custom_css": [
+        ".testimonials-slider__text p {display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; min-height: 80px; font-size: 14px;}",
+        "@media only screen and (min-width: 590px) {.section-header {margin-bottom: 15px; } .testimonials-section {padding: 64px 0; }}",
+        "@media only screen and (max-width: 589px) {.testimonials-slider__text p {min-height: unset; font-size: 14px; } .section-header {margin-bottom: 0; } .testimonials-slide {padding: 24px 0 24px; }}"
+      ],
+      "settings": {
+        "title": "Spreading Love Through Your Words",
+        "round_images": true,
+        "color_background": "#f9f9f9",
+        "color_text": "#1c1d1d"
+      }
+    },
+    "rich_text_HtPHEM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_RwfX4z": {
+          "type": "heading",
+          "settings": {
+            "title": "Join our global community"
+          }
+        },
+        "text_URn8Le": {
+          "type": "text",
+          "settings": {
+            "enlarge_text": true,
+            "text": "<h6>GET YOUR REAL-LIFE INSPIRATIONS</h6>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RwfX4z",
+        "text_URn8Le"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 590px) {.index-section {margin: 64px 0 32px 0; } .theme-block {margin-bottom: 12px; }}",
+        ".enlarge-text h6 {font-family: \"Poppins\"; font-size: 14px;}"
+      ],
+      "settings": {
+        "align_text": "center",
+        "narrow_column": true,
+        "divider": false
+      }
+    },
+    "171948412801abbc54": {
+      "type": "apps",
+      "blocks": {
+        "instafeed_app_block_MW9VHD": {
+          "type": "shopify://apps/instafeed/blocks/app-block/c447db20-095d-4a10-9725-b5977662c9d5",
+          "settings": {
+            "title": "",
+            "title_color": "",
+            "title_size_v2": 0,
+            "alignment": "center",
+            "instafeed_margin_top": 0,
+            "instafeed_margin_bottom": 0,
+            "instafeed_margin_sides": 0,
+            "show_instagram_link": false,
+            "link_alignment": "left",
+            "link_color": "#000000",
+            "background_color": "",
+            "feed_id": "",
+            "html_area": ""
+          }
+        }
+      },
+      "block_order": [
+        "instafeed_app_block_MW9VHD"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 590px) {.index-section {margin: 0px 0 32px 0; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "space_around": true
+      }
+    },
+    "trust_stats_strip_home": {
+      "type": "trust-stats-slider",
+      "blocks": {
+        "trust_stats_stat_1": {
+          "type": "stat",
+          "settings": {
+            "heading": "15,000+",
+            "caption": "<p>5-star reviews</p>"
+          }
+        },
+        "trust_stats_stat_2": {
+          "type": "stat",
+          "settings": {
+            "heading": "6+8",
+            "caption": "<p>Drop testing on 6 sides and 8 corners<br>(Luggage only)</p>"
+          }
+        },
+        "trust_stats_stat_3": {
+          "type": "stat",
+          "settings": {
+            "heading": "276,000",
+            "caption": "<p>Wheels endure 276,000 rotations<br>with minimal wear (&lt;2mm)</p>"
+          }
+        },
+        "trust_stats_stat_4": {
+          "type": "stat",
+          "settings": {
+            "heading": "18",
+            "caption": "<p>Years trusted by travelers</p>"
+          }
+        }
+      },
+      "block_order": [
+        "trust_stats_stat_1",
+        "trust_stats_stat_2",
+        "trust_stats_stat_3",
+        "trust_stats_stat_4"
+      ],
+      "settings": {
+        "background_color": "#222",
+        "text_color": "#ffffff",
+        "padding_vertical": 40,
+        "padding_horizontal": 24,
+        "caption_opacity": 100,
+        "column_gap": 20,
+        "heading_size_mobile": 32,
+        "heading_size_desktop": 32,
+        "caption_size": 15,
+        "divider": false
+      }
+    },
+    "advanced_content_3UMyMJ": {
+      "type": "advanced-content",
+      "blocks": {
+        "liquid_DNaLTr": {
+          "type": "liquid",
+          "settings": {
+            "code": "<script async src='//asset.fwcdn3.com/js/storyblock.js'></script>\n<fw-storyblock\n      channel=\"level8\"\n      playlist=\"oQBlxX\"\n      mode=\"pinned\"\n      autoplay=\"true\"\n      mute=\"true\"\n      player_placement=\"bottom-left\"\n      style=\"height: 75vh; width: 100%;\"\n    >\n</fw-storyblock>",
+            "width": "50%",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_DNaLTr"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "space_around": true,
+        "lazyload_images": false
+      }
+    }
+  },
+  "order": [
+    "slideshow_VGgexY",
+    "featured_collection_mn9XeP",
+    "countdown_bJBcAM",
+    "advanced_content_PJ8Nm4",
+    "text_columns_DVQtUg",
+    "interactive_qa_modal_YAitk8",
+    "rich_button_RnF7HG",
+    "text_and_image_WPjYmJ",
+    "text_and_image_QYHBQC",
+    "17540338021f8b0117",
+    "hotspots_MAza3h",
+    "advanced_content_H6qXQP",
+    "featured_collection_dYBpqU",
+    "text_with_icons_jCQe6F",
+    "hero_video_XaKWef",
+    "editorial_reviews_F7cteT",
+    "testimonials_rTCYKm",
+    "rich_text_HtPHEM",
+    "171948412801abbc54",
+    "trust_stats_strip_home",
+    "advanced_content_3UMyMJ"
+  ]
+}

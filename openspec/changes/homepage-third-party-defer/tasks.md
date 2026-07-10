@@ -1,0 +1,54 @@
+## 1. 基线与清单
+
+- [x] 1.1 从 GTmetrix 桌面报告（对齐 `eurAI74y`）导出「Reduce JavaScript execution time」+ Lighthouse「Third-party usage」，记录每个第三方脚本的主线程执行耗时 — 用 Lighthouse `bootup-time`（移动 `/tmp/lh_prod.json`、桌面 `/tmp/lh_tp_desktop.json`）逐 URL 归因
+- [x] 1.2 新建 `third-party-inventory.md`：逐项记录 源 / 首屏是否必需 / 执行耗时 / 注入方式（inline·app block·content_for_header）/ 延迟策略
+- [x] 1.3 按 TBT 贡献从高到低排序，确定实现优先级 — 已按 Lighthouse + Pingdom HAR 综合重排（见 inventory）
+- [x] 1.4 确认 Open Questions：Elevate 不可延迟、Firework 有 `fwn-async.js`、Instafeed 726ms 非首屏、Judge.me 0 请求、GTM defer 网络层生效（HAR 0 gtag 请求）
+- [x] 1.5 Pingdom HAR 分析（[67cee9c1](https://tool.pingdom.com/v1/tests/67cee9c1f1000000/har?download=true)）：297 请求 / 3.85MB / DCL 1066ms；发现 checkout-web 1.32MB 雪崩、Mailchimp 463ms 最慢请求、Amplified 重复加载 → 已写入 inventory
+
+> 后台操作详细步骤见 `ops-runbook.md`（A–H 节）。
+
+## 2. Firework 懒加载（最高优先级 · 移动 eval 904ms · HAR 71ms 即加载）
+
+- [x] 2.1 确认 Firework 官方懒加载：**有 `fwn-async.js`（IntersectionObserver 自动延迟）**；生产当前注入即时版 module `fwn.js`
+- [~] 2.2 ~~主题 IntersectionObserver 触发~~ — **代码不可行**：loader 是 `content_for_header` 服务端注入的字面 `<script>`，主题 JS 无法拦截
+- [ ] 2.3 **零风险解法（需操作，非代码）**：按 `ops-runbook.md` §A 将 loader 切到 `fwn-async.js`；或 `autoplay="false"`
+- [ ] 2.4 切换后验证：首屏不下载 `module/fwn.js`（仅 ~1KB async）；滚动到视频墙后正常渲染
+
+## 3. Shopify Web Pixels Manager 像素精简（后台操作，非代码）
+
+> GA4/Ads、AdRoll、Omnisend、Meta、Bing、TikTok 等均为 WPM 像素；HAR 中 Facebook fbevents 101KB 由 WPM 在 DCL 前加载。
+
+- [ ] 3.1 按 `ops-runbook.md` §B 盘点客户事件像素，识别重复/低价值项
+- [ ] 3.2 停用首页非必要像素（优先 AdRoll 24 请求噪音、GoAffPro/CJ/Preciso/ParcelPanel），记录到 inventory
+- [ ] 3.3 Omnisend / AdRoll App 后台确认加载时机设置（§G）
+- [ ] 3.4 验证：核心转化事件仍正常上报；AdRoll 请求数下降
+
+## 4. Mailchimp / Amplified / 次要 App（Pingdom HAR 新发现）
+
+- [x] 4.1 **Mailchimp**：移除 `snippets/footer-newsletter.liquid` 中无用的 `mc-validate.js`（Mailchimp 表单已注释，footer 使用 Omnisend）；部署后 HAR 验证
+- [ ] 4.2 **Amplified**：按 §D 去重（ccjs/ckjs 各 2 次 → 各 1 次）并评估必要性
+- [ ] 4.3 **次要 App**：按 §E 评估 PageFly / Automizely / Bogos / Smile / oaiq / Preciso
+- [x] 4.4 **Instafeed / Judge.me**：HAR 确认 Instafeed 726ms 非首屏、Judge.me 0 请求 → 低优先级
+- [x] 4.5 **Elevate redirect.js** 保留即时加载（A/B 分流关键路径）
+- [x] 4.6 **主题代码延迟空间已耗尽**；剩余收益均为后台操作
+
+## 5. checkout-web 预加载调查（Shopify 平台行为）
+
+- [x] 5.1 按 `ops-runbook.md` §F 调查：Shop Pay / 动态结账设置、主题是否渲染 checkout 组件 — 首页无 dynamic checkout；preload 来自 `content_for_header`
+- [x] 5.2 记录结论到 `third-party-inventory.md`：**不可控**（Shopify 平台 checkout-web 预加载）
+- [x] 5.3 纳入 task 7.2 受限项
+
+## 6. 部署与回归验证
+
+- [ ] 6.1 按 ops-runbook 优先级分批执行**后台操作**（Firework → WPM → Amplified）；主题代码侧 Mailchimp 已处理（task 4.1）
+- [ ] 6.2 每批后在 `https://www.level8cases.com/` 跑 GTmetrix 桌面（对齐 `eurAI74y`），记录到 inventory 复测表
+- [ ] 6.3 功能回归：Firework 视频、Instafeed 图墙、Elevate 分流、结账流程（Shop Pay + 标准结账）
+- [ ] 6.4 GTM Preview：首页无交互不加载 gtag；交互后正常
+- [ ] 6.5 Pingdom / DevTools 抽查：GTM 0 请求、Firework async、Mailchimp 不在首页
+
+## 7. 收尾
+
+- [ ] 7.1 最终 GTmetrix 桌面：TBT < 400ms 且 Grade ≥ B
+- [ ] 7.2 若受 App/平台限制未达标，输出受限结论（含 checkout-web）与后续建议
+- [ ] 7.3 更新 `third-party-inventory.md` 最终状态，准备 archive
