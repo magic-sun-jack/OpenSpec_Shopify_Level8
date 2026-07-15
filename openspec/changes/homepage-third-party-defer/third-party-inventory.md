@@ -332,7 +332,22 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 | `templates/product.pf-eef7e75c.json` | 同上 |
 | `templates/product.pf-85982c6f.json` | 同上 |
 
-**待部署验收**：task 8.4 / 8.5。
+**待部署验收**：task 8.4 待 Shopify 线上主题同步后重测；task 8.5 ✅ PASS（2026-07-15）。
+
+### Task 8.4 / 8.5 部署后复测（2026-07-15）
+
+| Task | 页面 | 结果 | 证据 |
+|---|---|---|---|
+| **8.5** | 首页 | ✅ PASS | HTML：无 `firework-header`、head 无 `fwn.js`、body 有 `fwn-async.js` + `fw-player-deck`；滚动后 `fwn.js` @ ~16.5s，Shadow DOM 有视频轮播 |
+| **8.4** | Creator Carry-On PDP | ❌ BLOCKED | HTML：有 `fw-embed-feed`，**无** `fwn-async.js`；embed 父容器宽 666px 但 feed 高 0、无 Shadow DOM、无 `fwn.js` 请求 |
+
+**8.4 根因**：代码已 push 至 GitHub `Motion/线上主题`（`af94c0c2`），但 **Shopify 线上主题尚未拉取/发布**该提交。需在 Shopify 同步主题或 `shopify theme push` 后重测。
+
+**8.4 重测清单**（主题上线后）：
+1. `creator-carry-on-20?view=pf-85982c6f` HTML 含 `fwn-async.js`
+2. 滚到右侧 Firework embed → 非 0 高度、Shadow DOM 有内容
+3. Network：滚动后 `fwn.js` 才出现
+4. 对照：`product.pf-3b8360da` 等 inline `fwn.js` 页面无 double-loader
 
 ### 预估工作量
 

@@ -1,0 +1,32 @@
+/* Elevate AB Custom Code — paste into CSS field (Variation) */
+/* Target pathnames: * (cart drawer) or /cart + * */
+
+.cart__item-row.cart__shipping-taxes-note,
+.cart__item-row.eab-cart-shipping-taxes-note {
+  margin-bottom: 6px;
+  opacity: 1;
+}
+
+.cart__shipping-taxes-note small,
+.eab-cart-shipping-taxes-note small {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.cart__shipping-taxes-note a,
+.eab-cart-shipping-taxes-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cart__shipping-taxes-note + .cart__checkout-wrapper,
+.eab-cart-shipping-taxes-note + .cart__checkout-wrapper {
+  margin-top: 8px;
+}
+
+@media only screen and (min-width: 590px) {
+  .cart__shipping-taxes-note small,
+  .eab-cart-shipping-taxes-note small {
+    font-size: 13px;
+  }
+}

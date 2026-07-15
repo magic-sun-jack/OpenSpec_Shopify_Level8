@@ -54,8 +54,8 @@
 - [x] 8.1 新建 `Motion/snippets/spk-firework-async-loader.liquid`（与首页 L1629 相同 async 标签）
 - [x] 8.2 在 4 个 `firework-embed-product` 模板（`pf-f25f302f`、`pf-f0dc2a53`、`pf-eef7e75c`、`pf-85982c6f`）的 embed block **之前**插入 `spk_firework_async_loader` custom block
 - [x] 8.3 首页 `advanced_content_AncrKg` 改 render snippet，DRY loader markup
-- [ ] 8.4 验收：`creator-carry-on-20?view=pf-85982c6f` embed 恢复；`product.pf-3b8360da` 等 inline `fwn.js` 页面无 double-loader（需主题部署后）
-- [ ] 8.5 确认 `firework-header` 保持关闭，首页 lazy load 不退化（需主题部署后）
+- [ ] 8.4 验收：`creator-carry-on-20?view=pf-85982c6f` embed 恢复 — **BLOCKED**：生产 HTML 仍无 `fwn-async.js`（GitHub 已 push，Shopify 线上主题未同步）；embed 0×0、无 Shadow DOM
+- [x] 8.5 确认 `firework-header` 保持关闭，首页 lazy load 不退化 — 2026-07-15 复测 PASS（head 无 `fwn.js`；`fwn.js` @ ~16.5s 滚动后加载；视频墙 Shadow DOM 正常）
 
 ## 7. 收尾
 
