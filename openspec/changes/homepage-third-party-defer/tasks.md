@@ -12,8 +12,8 @@
 
 - [x] 2.1 确认 Firework 官方懒加载：**有 `fwn-async.js`（IntersectionObserver 自动延迟）**；生产当前注入即时版 module `fwn.js`
 - [~] 2.2 ~~主题 IntersectionObserver 触发~~ — **代码不可行**：loader 是 `content_for_header` 服务端注入的字面 `<script>`，主题 JS 无法拦截
-- [ ] 2.3 **零风险解法（需操作，非代码）**：按 `ops-runbook.md` §A 将 loader 切到 `fwn-async.js`；或 `autoplay="false"`
-- [ ] 2.4 切换后验证：首屏不下载 `module/fwn.js`（仅 ~1KB async）；滚动到视频墙后正常渲染
+- [x] 2.3 **首页解法（已执行）**：Theme Editor 关闭 `firework-header`；首页靠 `index.json` → `advanced_content_AncrKg` 内联 `fwn-async.js`（非 ops-runbook §A 全站切 async）
+- [x] 2.4 切换后验证：首屏 HTML 无 head `fwn.js`；滚动后 `fwn.js` @ ~18s 加载；视频墙正常 — 详见 `third-party-inventory.md` §Firework 首页懒加载验收（2026-07-15）
 
 ## 3. Shopify Web Pixels Manager 像素精简（后台操作，非代码）
 
@@ -43,9 +43,19 @@
 
 - [ ] 6.1 按 ops-runbook 优先级分批执行**后台操作**（Firework → WPM → Amplified）；主题代码侧 Mailchimp 已处理（task 4.1）
 - [ ] 6.2 每批后在 `https://www.level8cases.com/` 跑 GTmetrix 桌面（对齐 `eurAI74y`），记录到 inventory 复测表
-- [ ] 6.3 功能回归：Firework 视频、Instafeed 图墙、Elevate 分流、结账流程（Shop Pay + 标准结账）
+- [ ] 6.3 功能回归：Firework 视频、Instafeed 图墙、Elevate 分流、结账流程（Shop Pay + 标准结账）— 首页 Firework ✅；PDP embed ❌ 待 task 8
 - [ ] 6.4 GTM Preview：首页无交互不加载 gtag；交互后正常
-- [ ] 6.5 Pingdom / DevTools 抽查：GTM 0 请求、Firework async、Mailchimp 不在首页
+- [ ] 6.5 Pingdom / DevTools 抽查：GTM 0 请求、Firework async（首页 ✅）、Mailchimp 不在首页
+
+## 8. PDP Firework loader 补丁（关闭 header 后的回归修复）
+
+> 方案详见 `third-party-inventory.md` §PDP loader 补丁方案。
+
+- [x] 8.1 新建 `Motion/snippets/spk-firework-async-loader.liquid`（与首页 L1629 相同 async 标签）
+- [x] 8.2 在 4 个 `firework-embed-product` 模板（`pf-f25f302f`、`pf-f0dc2a53`、`pf-eef7e75c`、`pf-85982c6f`）的 embed block **之前**插入 `spk_firework_async_loader` custom block
+- [x] 8.3 首页 `advanced_content_AncrKg` 改 render snippet，DRY loader markup
+- [ ] 8.4 验收：`creator-carry-on-20?view=pf-85982c6f` embed 恢复；`product.pf-3b8360da` 等 inline `fwn.js` 页面无 double-loader（需主题部署后）
+- [ ] 8.5 确认 `firework-header` 保持关闭，首页 lazy load 不退化（需主题部署后）
 
 ## 7. 收尾
 

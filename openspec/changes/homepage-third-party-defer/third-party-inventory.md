@@ -11,7 +11,7 @@
 
 | 厂商 / 脚本 | 注入方式 | 移动 eval | 桌面 eval | 首屏必需? | 延迟策略 |
 |---|---|---|---|---|---|
-| **Firework**（`asset.fwcdn3.com/js/.../fwn/*.js`） | app block（`index.json` `firework-embed`） | **904ms** | **220ms** | 否（折叠下方视频墙） | 视口懒挂载 / App 自带 lazy-load |
+| **Firework**（`asset.fwcdn3.com/js/.../fwn/*.js`） | 首页：`advanced_content` custom liquid（`fwn-async.js`）；~~`firework-header`~~ 已关闭 | **904ms** | **220ms** | 否（折叠下方视频墙） | ✅ 首页：`firework-header` 关闭 + body `fwn-async.js`；PDP embed 待补丁 |
 | **Google GTM+GA4+Ads**（`googletagmanager.com` gtm.js + gtag G-G2Y57VFJW9 + AW-10808490547） | 首页 GTM 已延迟；gtag/Ads 由 GTM 内触发 | **768ms** | **207ms** | 否 | 已首页延迟 GTM；确认 Ads/GA tag 是否可延后触发 |
 | **AdRoll**（`d.adroll.com`,`s.adroll.com`） | content_for_header app embed | 231ms | 小 | 否（再营销像素） | idle / 交互后加载（经 GTM 或 App 设置） |
 | **Omnisend**（`omnisnippet1.com` forms/main.js + monitoring.js） | content_for_header app embed | 187ms | 63ms | 否（弹窗/表单） | idle 加载（Omnisend 后台有加载时机设置） |
@@ -101,7 +101,8 @@
 |---|---|---|
 | GTM 容器 | ✅ 已完成 | 上一 change 首页延迟 |
 | Elevate `redirect.js` | ❌ 不可延迟 | 首页 A/B 分流关键路径 |
-| Firework loader | ⚠️ 仅 App 设置 | 切 `fwn-async.js`（app embed，非主题文件） |
+| Firework loader（首页） | ✅ 已完成 | Theme Editor 关闭 `firework-header` + `index.json` body `fwn-async.js` |
+| Firework loader（PDP embed） | ⚠️ 待补丁 | 见下方「PDP loader 补丁方案」 |
 | GA/Ads/AdRoll/Omnisend/Meta/… | ❌ 非代码 | Shopify WPM 像素，后台管控 |
 
 **结论：本 change 的「主题代码延迟第三方」空间已耗尽；后续 TBT 收益主要来自 Shopify 后台（客户事件像素精简）+ Firework app 设置 + Mailchimp/Amplified 治理，均为运营操作。checkout-web 预加载为 Shopify 平台行为，需单独调查。**
@@ -132,7 +133,7 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 |---|---|---|---|---|---|
 | 基线 | — | [eurAI74y](https://gtmetrix.com/reports/www.level8cases.com/eurAI74y/) | 1337ms | C | 上一 change 前 |
 | Phase1-3 后 | GTM/Swiper/payload | [Br53z5ae](https://gtmetrix.com/reports/www.level8cases.com/Br53z5ae) | 1500ms | C | TBT 未降，触发本 change |
-| _待填_ | Firework 懒加载 | | | | |
+| _待填_ | Firework 首页懒加载 | | | | 2026-07-15 生产验收 PASS；GTmetrix 复测待跑 |
 
 ### Pingdom HAR
 
@@ -146,7 +147,8 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 | 批次 | 改动 | 文件 | 预期效果 |
 |---|---|---|---|
 | Code-1 | 移除无用 `mc-validate.js` | `snippets/footer-newsletter.liquid` | Mailchimp 表单已注释、footer 使用 Omnisend；去掉 140KB 最慢请求 |
-| _待部署验证_ | 上线后抓 HAR | — | 首页不应再请求 `mc-validate.js` |
+| Code-2 | PDP Firework async loader | `snippets/spk-firework-async-loader.liquid` + 4 product templates + `index.json` DRY | 关闭 header 后恢复 embed-product PDP；仍 lazy load |
+| _待部署验证_ | 上线后 spot-check PDP | — | `creator-carry-on-20?view=pf-85982c6f` embed 恢复 |
 
 ### checkout-web 预加载调查结论（task 5）
 
@@ -179,4 +181,164 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 | 加载时机偏移 | `fwn.js` 71→433ms；`mc-validate` 113→384ms | 同 URL 仍在，仅调度差异 |
 | App 版本轮换 | PageFly 298→299；trekkie/Firework chunk hash 变 | CDN 正常更新，非性能优化 |
 
-**下一步**：按 `ops-runbook.md` 执行 A（Firework async）→ B（WPM 精简）→ C（Mailchimp）→ D（Amplified）后，再抓 HAR 做改前/改后 diff。
+**下一步**：按 `ops-runbook.md` 执行 B（WPM 精简）→ C（Mailchimp）→ D（Amplified）后，再抓 HAR 做改前/改后 diff。Firework 首页懒加载已改用「关闭 header + body async」路径（见下）。
+
+---
+
+## Firework 首页懒加载验收（2026-07-15）
+
+**操作**：Theme Editor → App embeds → 关闭 `firework-header`（`shopify://apps/firework-shoppable-video-ugc/blocks/firework-header/...`）。首页视频墙继续由 `index.json` → `advanced_content_AncrKg`（`firework code version`）内联 `fwn-async.js` + `<fw-player-deck>` 提供。
+
+**验收方式**：生产 `https://www.level8cases.com/` — HTML 源码检查 + DevTools Performance resource timing + 滚动功能测试。
+
+### HTML 源码（cache-bust fetch，2026-07-15）
+
+| 检查项 | 改前（07-07 基线） | 改后 | 结果 |
+|---|---|---|---|
+| `firework-header` app block 注释 | ✅ 存在 | ❌ 不存在 | ✅ |
+| `<head>` 含 `module/fwn.js` | ✅ | ❌ | ✅ |
+| `<head>` 含 `integrations/shopify.js` | ✅ | ❌ | ✅ |
+| body 含 `fwn-async.js` | ✅（与 head 双轨） | ✅（唯一 loader 入口） | ✅ |
+| body 含 `fw-player-deck` | ✅ | ✅ | ✅ |
+
+### Network / 加载时序（DevTools，改后）
+
+| 脚本 | 改前 startTime | 改后 startTime | 说明 |
+|---|---|---|---|
+| `fwn-async.js` | ~537ms（与 head `fwn.js` 并行） | ~1465ms | stub，~1KB |
+| `module/fwn.js` | **~435–661ms（首屏）** | **~18300ms（滚动后）** | ✅ 移出首屏 TBT 窗口 |
+| `integrations/shopify.js` | ~435ms（head） | 不加载 | 随 header 一并移除 |
+
+### 功能回归（首页）
+
+| 检查项 | 结果 |
+|---|---|
+| `fw-player-deck` 渲染 | ✅ 1220×603px |
+| Shadow DOM 视频轮播 | ✅（如 "It's not just luggage"） |
+| 滚动到视频墙后 `fwn.js` 加载 | ✅ |
+| `<video>` 元素出现 | ✅ |
+
+**首页结论：PASS** — 懒加载按设计工作；`fwn.js` 主脚本仅在 embed 进入视口后加载。
+
+### PDP spot-check（关闭 header 副作用）
+
+| 页面 | head `fwn.js` | Firework embed | 结果 |
+|---|---|---|---|
+| `/products/voyageur-carry-on-20` | ❌ | PageFly 自有视频（非 Firework UGC） | ✅ 不受影响 |
+| `/products/creator-carry-on-20?view=pf-85982c6f` | ❌ | `<fw-embed-feed>` 在 HTML，**无 loader 脚本** | ❌ **失效** — embed 0×0，Shadow DOM 空 |
+| `/products/gibraltar-aluminum-carry-on-20` | ❌ | 无 Firework embed | ✅ N/A |
+
+**根因**：Firework `firework-embed-product` app block 只输出 `<fw-embed-feed>` 等自定义元素，**不包含 loader**；以前依赖全站 `firework-header` 注入 `fwn.js` + `shopify.js`。关闭 header 后，带 embed 的 PDP 无 bootstrap 脚本。
+
+**待办**：见下方「PDP loader 补丁方案」。GTmetrix 桌面复测（TBT / Grade）仍待 task 6.2。
+
+---
+
+## PDP loader 补丁方案（草案）
+
+**目标**：在保持首页 `firework-header` 关闭的前提下，恢复带 Firework app embed 的 PDP 视频墙，且仍用 `fwn-async.js` 懒加载（不恢复全站 head `fwn.js`）。
+
+### 范围
+
+**需要补丁**（`firework-embed-product` app block，HTML 无 loader）：
+
+| 模板 | Firework block |
+|---|---|
+| `product.pf-f25f302f.json` | `firework_embed_product_wHNm9Y` |
+| `product.pf-f0dc2a53.json` | `firework_embed_product_zR7zqB` |
+| `product.pf-eef7e75c.json` | `firework_embed_product_xzKg4j` |
+| `product.pf-85982c6f.json` | `firework_embed_product_YTY6VF`、`QeLtrA` |
+
+**不需要补丁**（已内联 `fwn.js`，或 PageFly 自管 loader）：
+
+| 模板 | 原因 |
+|---|---|
+| `product.pf-3b8360da.json` | custom HTML 含 `fwn.js` |
+| `product.pf-9ccae9ec.json` | custom HTML 含 `fwn.js` |
+| `product.pf-0f62d74f.json` | custom HTML 含 `fwn.js` |
+| `product.eab-SLw0T1J1ZZ.json` | custom HTML 含 `fwn.js` |
+| PageFly section liquid（`pf-4df0f28b` 等） | 硬编码 `fwn.js` / `fwn-async` |
+
+**不在范围**：首页（已有 `advanced_content_AncrKg`）、集合页、购物车等。
+
+### 推荐实现（方案 A — 共享 snippet + 产品模板 section）
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  snippets/spk-firework-async-loader.liquid  （新建）     │
+│    module + nomodule fwn-async.js?business_id=gdQNDv    │
+└──────────────────────────┬──────────────────────────────┘
+                           │ render
+         ┌─────────────────┴─────────────────┐
+         ▼                                   ▼
+  index.json（可选重构）              4 个 product 模板
+  advanced_content 改 render          新增 apps section 或
+  避免 duplicate loader               liquid block 在 embed 上方
+```
+
+**步骤**：
+
+1. **新建 snippet** `Motion/snippets/spk-firework-async-loader.liquid`：
+   ```liquid
+   <script async type="module" src="//asset.fwcdn3.com/js/module/fwn-async.js?business_id=gdQNDv"></script>
+   <script async nomodule src="//asset.fwcdn3.com/js/fwn-async.js?business_id=gdQNDv"></script>
+   ```
+   与首页 `index.json` L1629 保持一致；后续 DRY 可把首页 custom liquid 改为 `{% render 'spk-firework-async-loader' %}`。
+
+2. **在 4 个 product 模板中**，于 Firework app block **所在 section 之前**插入一个 `advanced-content`（或 `custom-liquid`）section，仅输出 `{% render 'spk-firework-async-loader' %}`。loader 放在 embed 上方即可 — `fwn-async.js` 会扫描页面上所有 `fw-*` 元素并按视口 lazy init。
+
+3. **（可选 DRY）** 重构首页 `advanced_content_AncrKg`：loader 改 render snippet，保留 `<fw-player-deck>` 在 custom liquid 或独立 block。
+
+4. **验收**（每个补丁 PDP + 1 个对照 PDP）：
+   - 首屏 Network：无 `module/fwn.js`；有 `fwn-async.js`
+   - 滚到 embed：`fwn.js` 加载，`fw-embed-feed` 非 0×0，Shadow DOM 有内容
+   - 对照：`product.pf-3b8360da` 等已有 `fwn.js` 的页面行为不变
+
+### 备选（方案 B — `theme.liquid` 条件注入）
+
+在 `layout/theme.liquid` 增加：
+
+```liquid
+{%- if template.name == 'product' -%}
+  {%- render 'spk-firework-async-loader' -%}
+{%- endif -%}
+```
+
+| 优点 | 缺点 |
+|---|---|
+| 改 1 处，自动覆盖未来新增 embed 的 PDP | 所有 PDP 多加载 ~1KB async stub（含无 Firework 的 PDP） |
+| 不逐个改 4 个 JSON 模板 | 与已内联 `fwn.js` 的 4 个模板**可能双 loader**（需验证是否冲突） |
+
+**结论**：优先 **方案 A**（精确范围、无 double-loader 风险）；若模板维护成本高再评估方案 B + 排除列表。
+
+### 风险与回滚
+
+| 风险 | 缓解 |
+|---|---|
+| 与 PageFly 硬编码 `fwn.js` 双 loader | 方案 A 仅改 4 个 embed-product 模板；不改含 inline `fwn.js` 的模板 |
+| `fwn-async` 在 embed 之前未执行 | loader section 排序必须在 app block 之前 |
+| 多 market context JSON | 同步改 `*.context.*.json` 若 section 顺序受影响 |
+
+**回滚**：删除 snippet + 恢复 4 个 product 模板；或重新启用 `firework-header`（会恢复首页 TBT 问题，不推荐）。
+
+### 实施记录（2026-07-15）
+
+| 文件 | 改动 |
+|---|---|
+| `snippets/spk-firework-async-loader.liquid` | 新建 — module + nomodule `fwn-async.js` |
+| `templates/index.json` | `advanced_content_AncrKg` loader 改 `{% render 'spk-firework-async-loader' %}` |
+| `templates/product.pf-f25f302f.json` | main 块 `spk_firework_async_loader` 在 embed 之前 |
+| `templates/product.pf-f0dc2a53.json` | 同上 |
+| `templates/product.pf-eef7e75c.json` | 同上 |
+| `templates/product.pf-85982c6f.json` | 同上 |
+
+**待部署验收**：task 8.4 / 8.5。
+
+### 预估工作量
+
+| 任务 | 估时 |
+|---|---|
+| snippet + 4 模板 JSON | ~30 min |
+| 首页 DRY 重构（可选） | ~15 min |
+| PDP 验收 ×4 | ~20 min |
+| GTmetrix 复测 | 异步（task 6.2） |
