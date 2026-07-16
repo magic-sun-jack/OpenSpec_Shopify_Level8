@@ -131,9 +131,54 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 
 | 批次 | 改动 | 报告 URL | TBT | Grade | 备注 |
 |---|---|---|---|---|---|
-| 基线 | — | [eurAI74y](https://gtmetrix.com/reports/www.level8cases.com/eurAI74y/) | 1337ms | C | 上一 change 前 |
-| Phase1-3 后 | GTM/Swiper/payload | [Br53z5ae](https://gtmetrix.com/reports/www.level8cases.com/Br53z5ae) | 1500ms | C | TBT 未降，触发本 change |
-| _待填_ | Firework 首页懒加载 | | | | 2026-07-15 生产验收 PASS；GTmetrix 复测待跑 |
+| 基线 | — | [eurAI74y](https://gtmetrix.com/reports/www.level8cases.com/eurAI74y/) | 1337ms | C (75) | 上一 change 前 |
+| Phase1-3 后 | GTM/Swiper/payload | [Br53z5ae](https://gtmetrix.com/reports/www.level8cases.com/Br53z5ae) | 1500ms | C (~76) | TBT 未降，触发本 change |
+| Firework 懒加载 | 关闭 header + body `fwn-async.js` + Mailchimp 移除 | [kpkLR6f2](https://gtmetrix.com/reports/www.level8cases.com/kpkLR6f2/) | **1200ms** | C (70) | 2026-07-16；San Francisco / Chrome；TBT ↓300ms vs Br53z5ae |
+| 复测 #2 | 同上 | [9JNusvWD](https://gtmetrix.com/reports/www.level8cases.com/9JNusvWD/) | **1060ms** | C (71) | Perf 63%；SI 3.3s |
+| 复测 #3 | 同上 | [Lwkee42e](https://gtmetrix.com/reports/www.level8cases.com/Lwkee42e/) | **1340ms** | C (72) | Perf 62%；SI 3.3s |
+
+**kpkLR6f2 / 复测 vs 基线对比（桌面，San Francisco / Chrome）：**
+
+| 指标 | eurAI74y | Br53z5ae | kpkLR6f2（三次 SI 中位） | Δ vs Br53z5ae |
+|---|---|---|---|---|
+| TBT | 1337ms | 1500ms | **~1200ms** | **−300ms** |
+| Performance | 68% | 69% | **60~63%** | **−6~9** |
+| LCP | 0.93s | 0.837s | **0.7~0.9s** | ≈ Good |
+| **Speed Index** | 1.07s | **0.856s** | **3.3~3.7s** | **+2.4~2.8s** |
+| 请求数 | — | 589 | 444~445 | −145 |
+| Payload | 9.07 MB | 5.25 MB | 5.40 MB | ≈ |
+
+**JS 执行归因（kpkLR6f2 Top issues）：** WPM loader 599ms、gtag 288ms、trekkie 265ms；**Firework 未出现在 Top 5** → 懒加载生效。checkout-web hydrate 208KB 仍在 Critical payload 中。
+
+### Speed Index / Performance 下降归因（2026-07-16 修正）
+
+**Performance 下降（69% → 60~63%）的评分机制：**
+
+| Lighthouse 指标 | 权重 | Br53z5ae score | kpk 复测 score | 对 Performance 贡献变化 |
+|---|---|---|---|---|
+| Speed Index | 10% | **0.99** (0.9s) | **0.13~0.21** (3.3~3.7s) | **≈ −8.6 分** |
+| TBT | 30% | 0.01 (1490ms) | 0.02 (~1200ms) | ≈ +0.3 分（仍在极差档） |
+| LCP | 25% | 0.97 | 0.96 | ≈ −0.25 分 |
+| FCP | 10% | 0.94 | 0.90 | ≈ −0.4 分 |
+| CLS | 25% | 1.0 | 1.0 | 0 |
+
+**结论：** Performance 跌分几乎全来自 **Speed Index**；TBT 虽改善 270~300ms，但 Lighthouse 对 TBT >600ms 均给 ~0 分，无法抵消 SI 损失。
+
+**Speed Index 机制：** 衡量视口内「视觉完整度」填充速度（filmstrip），≠ LCP。kpk 复测 LCP ~926ms 但 SI ~3730ms → LCP 后视口仍在 ~2.8s 内持续变化。
+
+**最可能原因 — 7/10（周五）下午轮播变更（Shopify Theme Editor sync）：**
+
+| 时点 | Motion commit | 轮播 `slideshow_VGgexY` 变更 |
+|---|---|---|
+| 7/7 Br53 复测前 | `7eef9df8` | **1 张生效** slide（`image_mB9WK7` independence_day）；`image_NcbgBU` **disabled** |
+| 7/10 16:17 | `0e7480b9` | 主 slide 换 `voyageur_series_banner_7.10`（~269KB） |
+| 7/10 17:46 | `9bedb3ab` | **`image_NcbgBU` 启用** + 换 `1_0280aecc` / `2_f25761fd`（~350KB）→ **2 张 slide 生效** |
+
+轮播设置：`lazyload_images: false`（eager 加载）、`spk_swiper: true` → 多 slide + 大图直接拖慢 hero 视口 visual completeness → SI 升高。
+
+**次要因素 — 7/15 Firework 懒加载：** 确定改善 TBT（−300ms）；`fw-player-deck` 在 section 排序第 10 位，**大概率 below fold**，对 SI 直接影响弱。三次复测 SI 稳定 ~3.3s，**非单次测试偶然**。
+
+**待验证 A/B（暂不实施）：** Theme Editor 临时 disable `image_NcbgBU` 或恢复单 slide → 跑 GTmetrix；若 SI 回到 ~1s 量级，坐实轮播归因。
 
 ### Pingdom HAR
 
@@ -148,7 +193,7 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 |---|---|---|---|
 | Code-1 | 移除无用 `mc-validate.js` | `snippets/footer-newsletter.liquid` | Mailchimp 表单已注释、footer 使用 Omnisend；去掉 140KB 最慢请求 |
 | Code-2 | PDP Firework async loader | `snippets/spk-firework-async-loader.liquid` + 4 product templates + `index.json` DRY | 关闭 header 后恢复 embed-product PDP；仍 lazy load |
-| _待部署验证_ | 上线后 spot-check PDP | — | `creator-carry-on-20?view=pf-85982c6f` embed 恢复 |
+| _待部署验证_ | 上线后 spot-check PDP | — | 8.4a ✅ PASS（2026-07-16）；8.4b 默认模板 N/A 已确认 |
 
 ### checkout-web 预加载调查结论（task 5）
 
@@ -222,13 +267,14 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 
 ### PDP spot-check（关闭 header 副作用）
 
-| 页面 | head `fwn.js` | Firework embed | 结果 |
-|---|---|---|---|
-| `/products/voyageur-carry-on-20` | ❌ | PageFly 自有视频（非 Firework UGC） | ✅ 不受影响 |
-| `/products/creator-carry-on-20?view=pf-85982c6f` | ❌ | `<fw-embed-feed>` 在 HTML，**无 loader 脚本** | ❌ **失效** — embed 0×0，Shadow DOM 空 |
-| `/products/gibraltar-aluminum-carry-on-20` | ❌ | 无 Firework embed | ✅ N/A |
+| 页面 | 模板 | head `fwn.js` | loader / embed | 结果 |
+|---|---|---|---|---|
+| `/products/voyageur-carry-on-20` | 默认 | ❌ | PageFly 自有视频（非 Firework UGC） | ✅ 不受影响 |
+| `/products/creator-carry-on-20` | 默认 `pf-5a3cbbbc` | ❌ | **无 embed、无 loader** | ✅ N/A（非回归；本就不展示 Firework） |
+| `/products/creator-carry-on-20?view=pf-85982c6f` | 强制补丁模板 | ❌ | `fwn-async.js` + `<fw-embed-feed>` | ✅ **PASS**（2026-07-16）— 滚到 embed 后 666×250、Shadow DOM 有内容、`fwn.js` 懒加载 |
+| `/products/gibraltar-aluminum-carry-on-20` | 默认 | ❌ | 无 Firework embed | ✅ N/A |
 
-**根因**：Firework `firework-embed-product` app block 只输出 `<fw-embed-feed>` 等自定义元素，**不包含 loader**；以前依赖全站 `firework-header` 注入 `fwn.js` + `shopify.js`。关闭 header 后，带 embed 的 PDP 无 bootstrap 脚本。
+**根因**：Firework `firework-embed-product` app block 只输出 `<fw-embed-feed>` 等自定义元素，**不包含 loader**；以前依赖全站 `firework-header` 注入 `fwn.js` + `shopify.js`。关闭 header 后，带 embed 的 PDP 需在模板中插入 `spk_firework_async_loader` block（render `spk-firework-async-loader.liquid`，内含 `fwn-async.js`），且 **商品实际使用的模板** 必须包含该 block。
 
 **待办**：见下方「PDP loader 补丁方案」。GTmetrix 桌面复测（TBT / Grade）仍待 task 6.2。
 
@@ -285,7 +331,7 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
    ```
    与首页 `index.json` L1629 保持一致；后续 DRY 可把首页 custom liquid 改为 `{% render 'spk-firework-async-loader' %}`。
 
-2. **在 4 个 product 模板中**，于 Firework app block **所在 section 之前**插入一个 `advanced-content`（或 `custom-liquid`）section，仅输出 `{% render 'spk-firework-async-loader' %}`。loader 放在 embed 上方即可 — `fwn-async.js` 会扫描页面上所有 `fw-*` 元素并按视口 lazy init。
+2. **在 4 个 product 模板中**，于 Firework app block **之前**插入 `spk_firework_async_loader` custom block，内容为 `{% render 'spk-firework-async-loader' %}`。loader 在 `block_order` 中排在 embed 之前即可 — `fwn-async.js` 会扫描页面上所有 `fw-*` 元素并按视口 lazy init。
 
 3. **（可选 DRY）** 重构首页 `advanced_content_AncrKg`：loader 改 render snippet，保留 `<fw-player-deck>` 在 custom liquid 或独立 block。
 
@@ -332,22 +378,21 @@ Pingdom 网络指标良好（DCL 1.07s、Load 1.41s），但 GTmetrix TBT 1.5s �
 | `templates/product.pf-eef7e75c.json` | 同上 |
 | `templates/product.pf-85982c6f.json` | 同上 |
 
-**待部署验收**：task 8.4 待 Shopify 线上主题同步后重测；task 8.5 ✅ PASS（2026-07-15）。
+**待部署验收**：task 8.4 ✅ PASS（2026-07-16）；task 8.5 ✅ PASS（2026-07-15）。
 
-### Task 8.4 / 8.5 部署后复测（2026-07-15）
+### Task 8.4 / 8.5 部署后复测
 
 | Task | 页面 | 结果 | 证据 |
 |---|---|---|---|
 | **8.5** | 首页 | ✅ PASS | HTML：无 `firework-header`、head 无 `fwn.js`、body 有 `fwn-async.js` + `fw-player-deck`；滚动后 `fwn.js` @ ~16.5s，Shadow DOM 有视频轮播 |
-| **8.4** | Creator Carry-On PDP | ❌ BLOCKED | HTML：有 `fw-embed-feed`，**无** `fwn-async.js`；embed 父容器宽 666px 但 feed 高 0、无 Shadow DOM、无 `fwn.js` 请求 |
+| **8.4a** | Creator Carry-On `?view=pf-85982c6f` | ✅ PASS（2026-07-16） | HTML 含 `fwn-async.js`（L4941，embed 前）；首屏无 head `fwn.js`；滚到 embed → 666×250、Shadow DOM 3 节点、`fwn.js` 懒加载 |
+| **8.4b** | Creator Carry-On 默认 URL | ✅ N/A | 默认模板 `pf-5a3cbbbc` 无 Firework embed、无 loader — 非回归 |
 
-**8.4 根因**：代码已 push 至 GitHub `Motion/线上主题`（`af94c0c2`），但 **Shopify 线上主题尚未拉取/发布**该提交。需在 Shopify 同步主题或 `shopify theme push` 后重测。
+**8.4 结论（2026-07-16）**：补丁模板 loader 已生效；`spk_firework_async_loader` → `fwn-async.js` 链路正常。Creator Carry-On 默认流量不走补丁模板，若需 PDP 视频墙需改 Admin 模板分配。
 
-**8.4 重测清单**（主题上线后）：
-1. `creator-carry-on-20?view=pf-85982c6f` HTML 含 `fwn-async.js`
-2. 滚到右侧 Firework embed → 非 0 高度、Shadow DOM 有内容
-3. Network：滚动后 `fwn.js` 才出现
-4. 对照：`product.pf-3b8360da` 等 inline `fwn.js` 页面无 double-loader
+**后续可选**：
+1. Shopify Admin 盘点哪些商品绑定 `pf-f25f302f` / `pf-f0dc2a53` / `pf-eef7e75c` / `pf-85982c6f`
+2. 对照：`product.pf-3b8360da` 等 inline `fwn.js` 页面无 double-loader
 
 ### 预估工作量
 
