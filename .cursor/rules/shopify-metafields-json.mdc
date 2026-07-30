@@ -1,0 +1,48 @@
+---
+description: Shopify CLI 本地 metafield 定义缓存文件的使用与管理
+globs: "Motion/.shopify/**"
+alwaysApply: true
+---
+
+# `.shopify/metafields.json` 是什么
+
+主题目录（如 `Motion/`）下的 `.shopify/metafields.json` 是 **Shopify CLI 本地开发时的 metafield 定义缓存文件**，不是主题运行时读取的配置，也不是应在代码里手动维护的「数据模型源文件」。
+
+## 核心作用
+
+1. **缓存 metafield 定义（Definitions）**  
+   使用 `shopify theme dev` 或 `shopify theme metafields pull` 时，CLI 会将远程店铺已配置的 metafield 定义下载并写入此文件。
+
+2. **辅助本地开发工具**  
+   为 Devtools、IDE 插件等提供结构信息，写 Liquid / 配置区块时可获得 metafield 的智能提示与自动补全。
+
+## 管理原则
+
+### 不要手动修改
+
+- 该文件通常由 **Shopify CLI 自动生成和更新**
+- Agent / 开发者 **不应** 手动增删改其中的 metafield 定义
+- 需要新增 metafield 时，应在 **Shopify Admin** 或通过 **Shopify API / App** 创建定义，再执行 `shopify theme metafields pull` 刷新本地缓存
+
+### 关于 Git 提交
+
+- 这是 **本地缓存 + 开发辅助配置**，内容会随连接的店铺不同而变化
+- 社区常见做法：将 `.shopify/metafields.json` 加入 `.gitignore`，避免提交到仓库
+- 若仓库中已有该文件的历史提交，**不要** 在实现功能时继续往其中追加定义；优先在 Admin 配置 + pull 同步
+
+## Agent 行为约束
+
+- ❌ 为实现新功能而编辑 `Motion/.shopify/metafields.json`
+- ❌ 在 OpenSpec tasks 中将「修改 metafields.json」作为 metafield 创建步骤
+- ✅ 在 Liquid 中读取已存在于 Admin 的 metafield（如 `variant.metafields.custom.xxx.value`）
+- ✅ 在 tasks / 文档中说明：需在 Admin 创建 variant/product metafield 定义
+- ✅ 需要本地补全提示时，提示开发者运行 `shopify theme metafields pull`
+
+## 与 Liquid 的关系
+
+```liquid
+{% comment %} ✅ 运行时读的是店铺里已配置 metafield 的值 {% endcomment %}
+{{ variant.metafields.custom.sku_launch_coupon_code.value }}
+```
+
+metafield **定义** 在 Admin / API；metafield **值** 在后台各资源上填写；`.shopify/metafields.json` 只是 CLI 本地的定义缓存，三者不要混淆。
