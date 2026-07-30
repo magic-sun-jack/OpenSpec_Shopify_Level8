@@ -1,0 +1,51 @@
+---
+description: 修改已有功能前保留已验收实现，避免 silent 还原
+alwaysApply: true
+---
+
+# 修改已有功能：保留已落地调整
+
+在改**已有功能**（含 OpenSpec apply、重构、按 spec/Figma 补全）时，先确认现状，再动手写代码。
+
+## 改前必查
+
+1. 看 `git diff`、最近 commit，确认是否有未提交或已落地的手动调整
+2. 读当前文件中的 CSS / 布局 / 交互，不要假设 spec 或 Figma 就是线上最终态
+3. 子模块（如 `Motion/`）改动前，同样检查该子仓库的 diff 与 commit
+
+## Spec / Figma 与现有实现冲突
+
+- **优先保留**线上或用户已验收的样式与行为
+- **禁止 silent 还原**：不得把用户已去掉的属性（如 mobile `max-width`）按 spec 悄悄加回
+- 若 spec 与现状不一致，先说明差异并询问，或更新 spec 以反映已验收实现
+
+## 必须改布局时
+
+动手前先说明会动哪些 CSS / 结构，例如：
+
+- 选择器（如 `.sku-launch-offer-bar__code-box`）
+- 会改的属性（如去掉 `max-width`、调整 `padding`）
+- 是否影响 PC / Mobile 分区
+
+待确认或范围明确后再改，不要整段覆盖用户已调好的样式块。
+
+## 反例（禁止）
+
+```css
+/* ❌ BAD：用户已去掉 mobile max-width，implement 时按 Figma 303px 写回 */
+@media (max-width: 749px) {
+  .offer-bar__code-box {
+    max-width: 303px;
+    margin-left: auto;
+  }
+}
+```
+
+```css
+/* ✅ GOOD：保留已验收的全宽 mobile 布局 */
+@media (max-width: 749px) {
+  .offer-bar__code-box {
+    width: 100%;
+  }
+}
+```
