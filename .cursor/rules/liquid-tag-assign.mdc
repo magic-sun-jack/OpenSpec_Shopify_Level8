@@ -1,0 +1,61 @@
+---
+description: Shopify Liquid {% liquid %} 块内 assign 语法限制
+globs: "Motion/**/*.liquid"
+alwaysApply: false
+---
+
+# Liquid `{% liquid %}` 块：`assign` 不支持比较表达式
+
+主题代码位于 `./Motion`。在 `{% liquid %}` 块里，`assign` **只能**接收简单表达式（变量、filter 链、字面量），**不能**写 `==`、`!=`、`and`、`or` 等比较/逻辑运算。
+
+否则 Theme Check / Shopify 校验会报错：
+
+```text
+Liquid syntax error: Expected end_of_string but found comparison in "has_button = ... != blank and ..."
+```
+
+## 正确做法
+
+### 方案 A：在 `{% liquid %}` 内用 `if/endif` 赋值
+
+```liquid
+{% liquid
+  assign button_link = section.settings.button_link
+  assign has_button = false
+  if section.settings.button_label != blank and button_link != blank
+    assign has_button = true
+  endif
+%}
+```
+
+### 方案 B：拆成普通 `{% assign %}` / `{% if %}` 标签
+
+```liquid
+{% assign button_link = section.settings.button_link %}
+{% assign has_button = false %}
+{% if section.settings.button_label != blank and button_link != blank %}
+  {% assign has_button = true %}
+{% endif %}
+```
+
+### 方案 C：条件直接写在输出处，不必先 assign
+
+```liquid
+{% if section.settings.button_label != blank and section.settings.button_link != blank %}
+  <a href="{{ section.settings.button_link }}">...</a>
+{% endif %}
+```
+
+## 反例（禁止）
+
+```liquid
+{% liquid
+  assign has_button = section.settings.button_label != blank and button_link != blank
+%}
+```
+
+## Agent 检查清单
+
+- 在 `{% liquid %}` 里写 `assign` 时，若需要布尔判断，改用 `if/endif` 或拆到块外
+- 新增 section/snippet 后，留意 Theme Editor / `shopify theme check` 是否报 `Expected end_of_string but found comparison`
+- 相关先例：`Motion/sections/club-rewards-promo.liquid`
