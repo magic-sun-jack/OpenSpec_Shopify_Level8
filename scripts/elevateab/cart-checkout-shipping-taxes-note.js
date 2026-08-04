@@ -42,15 +42,22 @@
     return row;
   }
 
+  function isVisibleNote(el) {
+    if (!el) return false;
+    if (el.classList.contains(NOTE_CLASS) || el.getAttribute(NOTE_ATTR) === '1') {
+      return window.getComputedStyle(el).display !== 'none';
+    }
+    if (el.classList.contains('cart__shipping-taxes-note')) {
+      return el.classList.contains('cart__shipping-taxes-note--theme-enabled');
+    }
+    return false;
+  }
+
   function hasNoteNear(wrapper) {
     if (!wrapper || !wrapper.parentElement) return false;
     var prev = wrapper.previousElementSibling;
     if (!prev) return false;
-    return (
-      prev.classList.contains('cart__shipping-taxes-note') ||
-      prev.classList.contains(NOTE_CLASS) ||
-      prev.getAttribute(NOTE_ATTR) === '1'
-    );
+    return isVisibleNote(prev);
   }
 
   function injectBeforeCheckout(wrapper, shippingUrl) {
