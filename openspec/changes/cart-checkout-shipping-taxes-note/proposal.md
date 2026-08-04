@@ -1,13 +1,12 @@
 ## Why
 
-结账前用户需要明确知道运费与税费在 checkout 才计算，并快速跳转到运费政策页。当前购物车页/抽屉虽有 `shipping_at_checkout` 占位，但英文文案为空，且「Shipping」不可点击，无法直达 `/pages/shipping`。
+结账前用户需要明确知道运费与税费在 checkout 才计算，并快速跳转到运费政策页。当前购物车页/抽屉虽有 `shipping_at_checkout` 占位，但英文文案为空，且 shipping 不可点击，无法直达 `/pages/shipping`。
 
 同时需要 **先测后全量**：在不动主题默认体验的前提下，用 Elevate A/B 外部 CSS/JS 对 Control vs Variation 做转化对比，胜出后再通过 Theme Editor 开关全量启用主题内实现。
 
 ## What Changes
 
-- 在结账按钮**正上方**展示文案：`Shipping and taxes calculated at checkout`
-- 其中 **Shipping** 为可点击链接，跳转到本站 `/pages/shipping`（同页导航，非新标签页强制）
+- 在结账按钮**正上方**展示文案：`Taxes and shipping calculated at checkout`（其中 **shipping** 可点击跳转 `/pages/shipping`）
 - 覆盖购物车页（`main-cart`）与购物车抽屉（`cart-drawer`），保证两侧文案与链接一致
 - 通过 locale 键（含 HTML）维护文案，避免硬编码；修正现有空的 `shipping_at_checkout` 或新增专用 HTML 翻译键
 - 文案样式与现有 `ajaxcart__note` / `<small>` 层级对齐，不明显干扰结账 CTA
@@ -19,7 +18,7 @@
 
 ### New Capabilities
 
-- `cart-checkout-shipping-note`: 结账按钮上方的运费/税费说明文案，以及 Shipping → `/pages/shipping` 的链接行为；支持主题开关与 Elevate 外部脚本两种启用方式
+- `cart-checkout-shipping-note`: 结账按钮上方的运费/税费说明文案，以及 shipping → `/pages/shipping` 的链接行为；支持主题开关与 Elevate 外部脚本两种启用方式
 
 ### Modified Capabilities
 

@@ -2,8 +2,8 @@
 
 用于在 [Elevate A/B Testing](https://elevateab.app/) 的 **Custom Code Experiment** 中测试：
 
-> **Shipping** and taxes calculated at checkout  
-> （Shipping 可点击跳转 `/pages/shipping`）
+> **Taxes and shipping** calculated at checkout  
+> （**shipping** 可点击跳转 `/pages/shipping`）
 
 主题正式实现见 `Motion/` 内对应 Liquid；本目录脚本用于 **先测后上主题** 或 **Control vs Variation** 对比。
 
@@ -31,7 +31,7 @@
 
 - [ ] **Control**：购物车页与抽屉结账按钮上方**无** shipping/taxes 文案
 - [ ] **Variation**：`/cart` 页与任意页打开的抽屉均可见完整文案
-- [ ] **Variation**：点击 **Shipping** 同页跳转 `/pages/shipping`（或店铺 shipping 页 URL）
+- [ ] **Variation**：点击 **shipping** 同页跳转 `/pages/shipping`（或店铺 shipping 页 URL）
 - [ ] **Variation**：加购 / 改数量后抽屉刷新，文案仍在
 - [ ] 主题开关仍为 **关闭**，避免主题 note 与 Variation 双轨展示
 
@@ -43,6 +43,15 @@
 - 若主题已开启 `.cart__shipping-taxes-note--theme-enabled`，脚本会检测可见 note 并**不重复插入**
 - 主题 note 在 DOM 中但默认隐藏（无 `--theme-enabled`）时，Variation 仍会注入
 - 监听 DOM 变化，加购/改数量后抽屉刷新仍会补注文案
+
+## Click-Through Rate Tracking（Elevate Goals）
+
+在 Elevate 实验中添加 **Click-Through Rate** 目标时，跟踪 **Shipping** 链接（购物车页与抽屉分开，避免 DOM 内重复 ID）：
+
+| 场景 | ID |
+|------|-----|
+| 购物车页 | `#eab-cart-shipping-taxes-link-cart` |
+| 购物车抽屉 | `#eab-cart-shipping-taxes-link-drawer` |
 
 ## 本地调试（上线 Elevate 前）
 

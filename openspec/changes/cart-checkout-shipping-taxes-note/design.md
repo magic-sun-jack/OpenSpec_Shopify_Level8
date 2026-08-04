@@ -5,7 +5,7 @@
 1. **购物车页** — `Motion/sections/main-cart.liquid`：`cart__checkout-wrapper` 内的 checkout 按钮；上方通过固定 note + locale 键输出文案。
 2. **购物车抽屉** — `Motion/snippets/cart-drawer.liquid`：结账按钮上方同结构 note。
 
-商店侧期望固定文案：`Shipping and taxes calculated at checkout`，且 Shipping 跳转 `/pages/shipping`。
+商店侧期望固定文案：`Taxes and shipping calculated at checkout`，其中 **shipping** 跳转 `/pages/shipping`。
 
 **A/B 约束**：店铺已安装 [Elevate A/B Testing](https://elevateab.app/)（`theme.liquid` 内 `redirect.js`）。本 change 需支持 **Custom Code Experiment**，在主题默认不展示 note 时由 Variation 注入，避免与 Control 混淆。
 
@@ -15,7 +15,7 @@
 
 **Goals:**
 
-- 结账按钮正上方始终可见指定英文文案（启用时），Shipping 可点击至 `/pages/shipping`
+- 结账按钮正上方始终可见指定英文文案（启用时），**shipping** 可点击至 `/pages/shipping`
 - 购物车页与抽屉行为一致、DOM 位置紧邻 checkout 按钮
 - 文案走 locale（HTML 键），便于后续多语言扩展
 - **支持 Elevate 外部 CSS/JS A/B**：Control 无 note；Variation 注入与主题一致的文案与样式
@@ -32,8 +32,8 @@
 
 ### 决策 1：新增专用 HTML locale 键
 
-- **选择**：`cart.general.shipping_and_taxes_html`，Shipping 链接通过 `shipping_url` 插值（`pages.shipping.url` fallback `/pages/shipping`）
-- **理由**：语义清晰，支持 i18n 与可点击 Shipping
+- **选择**：`cart.general.shipping_and_taxes_html`，文案为 `Taxes and <a>shipping</a> calculated at checkout`；shipping 链接通过 `shipping_url` 插值（`pages.shipping.url` fallback `/pages/shipping`）
+- **理由**：语义清晰，支持 i18n 与可点击 shipping
 
 ### 决策 2：主题开关默认关闭，DOM 锚点常驻
 

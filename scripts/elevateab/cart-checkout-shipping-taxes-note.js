@@ -2,8 +2,8 @@
  * Elevate AB Custom Code — Cart checkout shipping/taxes note
  * https://elevateab.app/
  *
- * Variation: inject "Shipping and taxes calculated at checkout" above checkout button.
- * Shipping links to /pages/shipping (same tab).
+ * Variation: inject "Taxes and shipping calculated at checkout" above checkout button.
+ * shipping links to /pages/shipping (same tab).
  *
  * Paste into Elevate → Custom Code Experiment → Variation → JavaScript
  * Pair with cart-checkout-shipping-taxes-note.css in the CSS field.
@@ -15,8 +15,11 @@
 
   var NOTE_CLASS = 'eab-cart-shipping-taxes-note';
   var NOTE_ATTR = 'data-eab-cart-shipping-note';
+  var SHIPPING_LINK_ID_DRAWER = 'eab-cart-shipping-taxes-link-drawer';
+  var SHIPPING_LINK_ID_CART = 'eab-cart-shipping-taxes-link-cart';
   var SHIPPING_FALLBACK = '/pages/shipping';
-  var COPY_AFTER_LINK = ' and taxes calculated at checkout';
+  var COPY_BEFORE_LINK = 'Taxes and ';
+  var COPY_AFTER_LINK = ' calculated at checkout';
 
   function resolveShippingUrl() {
     var link = document.querySelector('a[href*="/pages/shipping"]');
@@ -26,7 +29,7 @@
     return SHIPPING_FALLBACK;
   }
 
-  function buildNoteElement(shippingUrl) {
+  function buildNoteElement(shippingUrl, contextKey) {
     var row = document.createElement('div');
     row.className = 'cart__item-row ajaxcart__note cart__shipping-taxes-note ' + NOTE_CLASS;
     row.setAttribute(NOTE_ATTR, '1');
@@ -34,8 +37,10 @@
     var small = document.createElement('small');
     var anchor = document.createElement('a');
     anchor.href = shippingUrl;
-    anchor.textContent = 'Shipping';
+    anchor.textContent = 'shipping';
+    anchor.id = contextKey === 'drawer' ? SHIPPING_LINK_ID_DRAWER : SHIPPING_LINK_ID_CART;
 
+    small.appendChild(document.createTextNode(COPY_BEFORE_LINK));
     small.appendChild(anchor);
     small.appendChild(document.createTextNode(COPY_AFTER_LINK));
     row.appendChild(small);
@@ -60,9 +65,9 @@
     return isVisibleNote(prev);
   }
 
-  function injectBeforeCheckout(wrapper, shippingUrl) {
+  function injectBeforeCheckout(wrapper, shippingUrl, contextKey) {
     if (!wrapper || hasNoteNear(wrapper)) return false;
-    wrapper.parentElement.insertBefore(buildNoteElement(shippingUrl), wrapper);
+    wrapper.parentElement.insertBefore(buildNoteElement(shippingUrl, contextKey), wrapper);
     return true;
   }
 
@@ -79,7 +84,8 @@
       var isCartPage = window.location.pathname.indexOf('/cart') === 0;
 
       if (isCartDrawer || isCartPage) {
-        if (injectBeforeCheckout(wrapper, shippingUrl)) injected += 1;
+        var contextKey = isCartDrawer ? 'drawer' : 'cart';
+        if (injectBeforeCheckout(wrapper, shippingUrl, contextKey)) injected += 1;
       }
     });
 

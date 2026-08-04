@@ -1,12 +1,12 @@
 ## ADDED Requirements
 
 ### Requirement: Checkout note above checkout button
-The cart page and cart drawer SHALL display the note text **Shipping and taxes calculated at checkout** immediately above the primary checkout button when the cart has line items and the note is enabled (via theme setting or external A/B variation).
+The cart page and cart drawer SHALL display the note text **Taxes and shipping calculated at checkout** immediately above the primary checkout button when the cart has line items and the note is enabled (via theme setting or external A/B variation).
 
 #### Scenario: Cart page shows note above checkout
 - **WHEN** a visitor views the cart page with at least one item and the note is enabled
 - **THEN** the note appears directly above the checkout submit button
-- **AND** the visible wording is `Shipping and taxes calculated at checkout` (with Shipping as a link label)
+- **AND** the visible wording is `Taxes and shipping calculated at checkout` (with shipping as a link label)
 
 #### Scenario: Cart drawer shows note above checkout
 - **WHEN** a visitor opens the cart drawer with at least one item and the note is enabled
@@ -17,25 +17,26 @@ The cart page and cart drawer SHALL display the note text **Shipping and taxes c
 - **WHEN** `cart_shipping_taxes_note_enable` is false and no external A/B variation is active
 - **THEN** the theme-rendered note with `[data-cart-shipping-taxes-note]` is not visible to the visitor
 
-### Requirement: Shipping links to shipping policy page
-The word **Shipping** in the note MUST be an HTML link that navigates to the store shipping policy page at path `/pages/shipping` (or the resolved URL for the page whose handle is `shipping`).
+### Requirement: Shipping link in note copy
+The word **shipping** in the note MUST be an HTML link that navigates to the store shipping policy page at path `/pages/shipping` (or the resolved URL for the page whose handle is `shipping`).
 
 #### Scenario: Shipping click navigates on same browsing context
-- **WHEN** a visitor clicks the Shipping link in the checkout note
+- **WHEN** a visitor clicks the shipping link in the checkout note
 - **THEN** the browser navigates to `/pages/shipping` (or the resolved shipping page URL)
 - **AND** the link does not force `target="_blank"`
 
 #### Scenario: Remainder of sentence is plain text
 - **WHEN** the note renders
-- **THEN** the text after the Shipping link reads ` and taxes calculated at checkout`
-- **AND** the words `taxes` and `checkout` are not separate links
+- **THEN** the text before the shipping link reads `Taxes and `
+- **AND** the text after the shipping link reads ` calculated at checkout`
+- **AND** the words `Taxes`, `and`, and `checkout` are not separate links
 
 ### Requirement: Note copy is locale-driven
-The note markup (including the Shipping anchor) SHALL be provided via a theme locale translation key under `cart.general`, not hard-coded English strings in Liquid.
+The note markup (including the shipping anchor) SHALL be provided via a theme locale translation key under `cart.general`, not hard-coded English strings in Liquid.
 
 #### Scenario: English default locale provides the sentence
 - **WHEN** the storefront uses the default English locale
-- **THEN** the translation key resolves to the Shipping-linked sentence described above
+- **THEN** the translation key resolves to the shipping-linked sentence described above
 
 #### Scenario: Empty cart does not require the note
 - **WHEN** the cart has zero items and empty-cart UI is shown
@@ -52,7 +53,7 @@ The project SHALL provide external JavaScript and CSS reference files under `scr
 - **WHEN** a visitor is in the Elevate Variation group with the reference JS/CSS applied
 - **AND** the cart has at least one item
 - **THEN** the note appears directly above `.cart__checkout-wrapper` on `/cart` and inside the cart drawer on any page
-- **AND** the wording and Shipping link behavior match the theme implementation
+- **AND** the wording and shipping link behavior match the theme implementation
 
 #### Scenario: Variation does not duplicate visible theme note
 - **WHEN** the theme setting is on and the theme note is visible
