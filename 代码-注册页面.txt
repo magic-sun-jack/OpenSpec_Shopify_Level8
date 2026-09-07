@@ -1,0 +1,1148 @@
+<!--
+  LEVEL8 Custom Register Page for PageFly — Conversion Optimized
+  Paste this entire block into one PageFly HTML/Liquid element.
+
+  IMPORTANT:
+  This code uses Shopify's native create_customer Liquid form.
+  Use PageFly's HTML/Liquid element, not a plain text or HTML-only field.
+
+  EXPERIENCE CHECK:
+  - Rewards panel: #F7F4F1
+  - Supporting text, labels and buttons: Poppins 400
+  - Main headings: Georgia 400
+  - Native Shopify form errors remain the source of truth
+  - Includes password visibility, inline validation and loading state
+-->
+
+<!--
+  Poppins is already loaded site-wide via theme font-face (Shopify CDN,
+  type_base_font_family = poppins_n4). Do not re-load Google Fonts here.
+-->
+
+<section class="l8reg-section" aria-labelledby="l8reg-title">
+  <div class="l8reg-container">
+    <div class="l8reg-layout">
+      <!-- Native Shopify registration form -->
+      <div class="l8reg-form-panel">
+        <header class="l8reg-header">
+          <h1 class="l8reg-title" id="l8reg-title">Create Account</h1>
+          <p class="l8reg-intro">
+            Create your free LEVEL8 account and start earning rewards for every
+            journey.
+          </p>
+        </header>
+
+        {% form 'create_customer', class: 'l8reg-form', id: 'l8reg-create-customer' %}
+
+          {% assign l8reg_existing_account = false %}
+
+          {% if form.errors %}
+            {% capture l8reg_error_markup %}{{ form.errors | default_errors }}{% endcapture %}
+            {% assign l8reg_error_text = l8reg_error_markup | strip_html | downcase %}
+
+            {% if l8reg_error_text contains 'already' %}
+              {% assign l8reg_existing_account = true %}
+            {% endif %}
+            {% if l8reg_error_text contains 'taken' %}
+              {% assign l8reg_existing_account = true %}
+            {% endif %}
+            <div class="l8reg-errors" role="alert" tabindex="-1">
+              <p class="l8reg-errors-title">Please check the following:</p>
+              <ul>
+                {% for error in form.errors %}
+                  <li>
+                    {% if error == 'form' %}
+                      {{ form.errors.messages[error] }}
+                    {% else %}
+                      {{ form.errors.translated_fields[error] }} —
+                      {{ form.errors.messages[error] }}
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+
+              {% if l8reg_existing_account %}
+                <p class="l8reg-existing-account">
+                  Looks like you already have an account.
+                  <a href="/account/login">
+                    Log in <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if form.posted_successfully? %}
+            <div class="l8reg-success" role="status">
+              <p>Account created successfully.</p>
+              <a href="/account">
+                Continue to your account <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          {% endif %}
+
+          <div class="l8reg-field">
+            <label for="l8reg-first-name">First Name</label>
+            <input
+              id="l8reg-first-name"
+              type="text"
+              name="customer[first_name]"
+              value="{{ form.first_name | escape }}"
+              autocomplete="given-name"
+              placeholder="First name"
+            >
+          </div>
+
+          <div class="l8reg-field">
+            <label for="l8reg-last-name">Last Name</label>
+            <input
+              id="l8reg-last-name"
+              type="text"
+              name="customer[last_name]"
+              value="{{ form.last_name | escape }}"
+              autocomplete="family-name"
+              placeholder="Last name"
+            >
+          </div>
+
+          <div
+            class="l8reg-field{% if form.errors contains 'email' %} l8reg-field--error{% endif %}"
+          >
+            <label for="l8reg-email">Email</label>
+            <input
+              id="l8reg-email"
+              type="email"
+              name="customer[email]"
+              value="{{ form.email | escape }}"
+              autocomplete="email"
+              autocorrect="off"
+              inputmode="email"
+              placeholder="Email address"
+              aria-describedby="l8reg-email-error"
+              aria-invalid="{% if form.errors contains 'email' %}true{% else %}false{% endif %}"
+              required
+            >
+            <p
+              class="l8reg-field-error"
+              id="l8reg-email-error"
+              {% unless form.errors contains 'email' %}hidden{% endunless %}
+            >
+              {% if form.errors contains 'email' %}
+                {{ form.errors.messages.email }}
+              {% endif %}
+            </p>
+          </div>
+
+          <div
+            class="l8reg-field{% if form.errors contains 'password' %} l8reg-field--error{% endif %}"
+          >
+            <label for="l8reg-password">Password</label>
+            <div class="l8reg-password-control">
+              <input
+                id="l8reg-password"
+                type="password"
+                name="customer[password]"
+                autocomplete="new-password"
+                placeholder="Create a password"
+                minlength="5"
+                aria-describedby="l8reg-password-help l8reg-password-error"
+                aria-invalid="{% if form.errors contains 'password' %}true{% else %}false{% endif %}"
+                required
+              >
+
+              <button
+                class="l8reg-password-toggle"
+                type="button"
+                aria-controls="l8reg-password"
+                aria-pressed="false"
+                aria-label="Show password"
+                onclick="var input=this.parentNode.querySelector('input');var show=input.type==='password';input.type=show?'text':'password';this.setAttribute('aria-pressed',show?'true':'false');this.setAttribute('aria-label',show?'Hide password':'Show password');this.querySelector('.l8reg-password-toggle-text').textContent=show?'Hide':'Show';this.setAttribute('data-l8-inline-handled','true');input.focus();"
+              >
+                <svg
+                  class="l8reg-eye l8reg-eye--show"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.75 12s3.25-5.25 9.25-5.25S21.25 12 21.25 12 18 17.25 12 17.25 2.75 12 2.75 12Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="2.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+                <svg
+                  class="l8reg-eye l8reg-eye--hide"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 4 20 20M9.8 7.1A10.1 10.1 0 0 1 12 6.75c6 0 9.25 5.25 9.25 5.25a15.2 15.2 0 0 1-2.35 2.85M14.35 16.95c-.75.2-1.53.3-2.35.3C6 17.25 2.75 12 2.75 12a15.4 15.4 0 0 1 3.1-3.4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="l8reg-password-toggle-text">Show</span>
+              </button>
+            </div>
+            <p class="l8reg-field-help" id="l8reg-password-help">
+              Use at least 5 characters.
+            </p>
+            <p
+              class="l8reg-field-error"
+              id="l8reg-password-error"
+              {% unless form.errors contains 'password' %}hidden{% endunless %}
+            >
+              {% if form.errors contains 'password' %}
+                {{ form.errors.messages.password }}
+              {% endif %}
+            </p>
+          </div>
+
+          <div
+            class="l8reg-client-form-error"
+            id="l8reg-client-form-error"
+            role="alert"
+            hidden
+          >
+            We couldn’t submit your form. Please check your connection and try
+            again.
+          </div>
+
+          <button class="l8reg-submit" type="submit" aria-busy="false">
+            <span class="l8reg-submit-label">Create Account</span>
+            <svg
+              class="l8reg-submit-arrow"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 12h14M14 7l5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg
+              class="l8reg-submit-spinner"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="8.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="38 16"
+              />
+            </svg>
+            <span class="l8reg-sr-only" aria-live="polite"></span>
+          </button>
+
+          <p class="l8reg-legal">
+            By creating an account, you agree to our
+            <a href="/policies/privacy-policy">
+              Privacy Policy
+            </a>
+            and
+            <a href="/policies/terms-of-service">
+              Terms of Service
+            </a>.
+          </p>
+
+        {% endform %}
+
+        <p class="l8reg-login">
+          Already have an account?
+          <a href="/account/login">Log in</a>
+        </p>
+      </div>
+
+      <!-- LEVEL8 Rewards benefits -->
+      <aside class="l8reg-rewards" aria-labelledby="l8reg-rewards-title">
+        <div class="l8reg-rewards-heading">
+          <span class="l8reg-rewards-label">LEVEL8 REWARDS</span>
+          <h2 id="l8reg-rewards-title">More rewards for every journey</h2>
+          <p>
+            Join for free, earn points in more ways, and use them toward future
+            LEVEL8 purchases.
+          </p>
+        </div>
+
+        <div class="l8reg-benefits">
+          <div class="l8reg-benefit">
+            <div class="l8reg-benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M14.25 7.25a4.25 4.25 0 1 1-8.5 0 4.25 4.25 0 0 1 8.5 0Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M2.75 20c.45-4.05 3-6.25 7.25-6.25 2.05 0 3.72.51 4.93 1.48"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M19 14.5v7M15.5 18h7"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>Free to Join</h3>
+              <p>Create your account and start earning points.</p>
+            </div>
+          </div>
+
+          <div class="l8reg-benefit">
+            <div class="l8reg-benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 20.25S4 15.8 4 9.5a4.25 4.25 0 0 1 7.5-2.73l.5.59.5-.59A4.25 4.25 0 0 1 20 9.5c0 6.3-8 10.75-8 10.75Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M17.25 3.75h3M18.75 2.25v3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>More Ways to Earn</h3>
+              <p>Earn through purchases and selected social activities.</p>
+            </div>
+          </div>
+
+          <div class="l8reg-benefit l8reg-benefit--value">
+            <div class="l8reg-benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 7.5h16v12H4v-12Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M8 7.5V5.75A2.75 2.75 0 0 1 10.75 3h2.5A2.75 2.75 0 0 1 16 5.75V7.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="m8.75 13.5 2.1 2.1 4.4-4.4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>Save on Future Orders</h3>
+              <p>Turn points into savings on future LEVEL8 purchases.</p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="l8reg-perks"
+          role="group"
+          aria-label="Additional member benefits"
+        >
+          <span>Birthday Points</span>
+          <span>Member-Only Offers</span>
+        </div>
+
+        <a
+          class="l8reg-rewards-link"
+          href="/pages/new-stack-rewards"
+        >
+          Learn more about LEVEL8 Rewards
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14M14 7l5 5-5 5"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+    All selectors use the "l8reg-" prefix to avoid conflicts with PageFly,
+    Shopify theme styles and other LEVEL8 custom sections.
+  */
+  .l8reg-section,
+  .l8reg-section * {
+    box-sizing: border-box;
+  }
+
+  .l8reg-section {
+    --l8reg-ink: #111111;
+    --l8reg-text: #292929;
+    --l8reg-muted: #707070;
+    --l8reg-line: #dfdfdf;
+    --l8reg-soft: #f7f4f1;
+    --l8reg-accent: #b6781d;
+    width: 100%;
+    padding: clamp(40px, 6vw, 76px) 0;
+    color: var(--l8reg-text);
+    background: #ffffff;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .l8reg-section a {
+    text-decoration: none;
+  }
+
+  .l8reg-container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .l8reg-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(300px, 0.95fr);
+    gap: clamp(36px, 6vw, 76px);
+    align-items: start;
+  }
+
+  .l8reg-form-panel {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .l8reg-header {
+    margin-bottom: 29px;
+  }
+
+  .l8reg-title {
+    margin: 0;
+    color: var(--l8reg-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 48px);
+    font-weight: 400 !important;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .l8reg-intro {
+    max-width: 560px;
+    margin: 12px 0 0;
+    color: var(--l8reg-muted);
+    font-size: 14px;
+  }
+
+  .l8reg-form {
+    display: block;
+    width: 100%;
+  }
+
+  .l8reg-field {
+    margin-bottom: 19px;
+  }
+
+  .l8reg-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--l8reg-ink);
+    font-size: 10px;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 400 !important;
+    line-height: 1.2;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .l8reg-field input {
+    display: block;
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #d8d8d8;
+    border-radius: 0;
+    outline: none;
+    color: var(--l8reg-ink);
+    background: #ffffff;
+    box-shadow: none;
+    font: inherit;
+    font-size: 14px;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .l8reg-field input::placeholder {
+    color: #aaaaaa;
+  }
+
+  .l8reg-field input:hover {
+    border-color: #a8a8a8;
+  }
+
+  .l8reg-field input:focus {
+    border-color: var(--l8reg-ink);
+    box-shadow: 0 0 0 1px var(--l8reg-ink);
+  }
+
+  .l8reg-password-control {
+    position: relative;
+  }
+
+  .l8reg-password-control input {
+    padding-right: 94px;
+  }
+
+  .l8reg-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 2px;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    color: #5f5f5f;
+    background: transparent;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1;
+    transform: translateY(-50%);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .l8reg-password-toggle:hover {
+    color: var(--l8reg-ink);
+  }
+
+  .l8reg-password-toggle:focus-visible {
+    outline: 2px solid var(--l8reg-accent);
+    outline-offset: 3px;
+  }
+
+  .l8reg-eye {
+    width: 18px;
+    height: 18px;
+  }
+
+  .l8reg-eye--hide {
+    display: none;
+  }
+
+  .l8reg-password-toggle[aria-pressed="true"] .l8reg-eye--show {
+    display: none;
+  }
+
+  .l8reg-password-toggle[aria-pressed="true"] .l8reg-eye--hide {
+    display: block;
+  }
+
+  .l8reg-field-help {
+    margin: 6px 0 0;
+    color: #888888;
+    font-size: 10px;
+  }
+
+  .l8reg-field-error {
+    margin: 6px 0 0;
+    color: #9f2929;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .l8reg-field-error[hidden] {
+    display: none;
+  }
+
+  .l8reg-field--error input,
+  .l8reg-field input[aria-invalid="true"] {
+    border-color: #9f2929;
+  }
+
+  .l8reg-field--error input:focus,
+  .l8reg-field input[aria-invalid="true"]:focus {
+    border-color: #9f2929;
+    box-shadow: 0 0 0 1px #9f2929;
+  }
+
+  .l8reg-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    gap: 10px;
+    margin-top: 3px;
+    padding: 14px 20px;
+    border: 1px solid var(--l8reg-ink);
+    border-radius: 0;
+    cursor: pointer;
+    color: #ffffff;
+    background: var(--l8reg-ink);
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 400 !important;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .l8reg-submit:hover {
+    color: var(--l8reg-ink);
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .l8reg-submit:disabled {
+    cursor: wait;
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .l8reg-submit-spinner {
+    display: none;
+  }
+
+  .l8reg-submit.is-loading .l8reg-submit-arrow {
+    display: none;
+  }
+
+  .l8reg-submit.is-loading .l8reg-submit-spinner {
+    display: block;
+    animation: l8reg-spin 850ms linear infinite;
+  }
+
+  @keyframes l8reg-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .l8reg-sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .l8reg-client-form-error {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 2px solid #9f2929;
+    color: #7b1f1f;
+    background: #fff5f5;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .l8reg-client-form-error[hidden] {
+    display: none;
+  }
+
+  .l8reg-submit:focus-visible,
+  .l8reg-form a:focus-visible,
+  .l8reg-login a:focus-visible,
+  .l8reg-rewards-link:focus-visible {
+    outline: 2px solid var(--l8reg-accent);
+    outline-offset: 3px;
+  }
+
+  .l8reg-legal {
+    margin: 12px 0 0;
+    color: #7d7d7d;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .l8reg-legal a,
+  .l8reg-login a {
+    color: var(--l8reg-ink);
+    border-bottom: 1px solid currentColor;
+    font-weight: 400;
+  }
+
+  .l8reg-legal a:hover,
+  .l8reg-login a:hover {
+    color: var(--l8reg-accent);
+  }
+
+  .l8reg-login {
+    margin: 18px 0 0;
+    color: var(--l8reg-muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .l8reg-errors {
+    margin: 0 0 21px;
+    padding: 13px 16px;
+    border-left: 3px solid #aa2b2b;
+    color: #7b1f1f;
+    background: #fff3f3;
+    font-size: 12px;
+  }
+
+  .l8reg-errors-title {
+    margin: 0 0 5px;
+    color: #7b1f1f;
+    font-weight: 400;
+  }
+
+  .l8reg-errors ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .l8reg-errors a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .l8reg-existing-account {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(123, 31, 31, 0.2);
+  }
+
+  .l8reg-existing-account a {
+    margin-left: 3px;
+    white-space: nowrap;
+  }
+
+  .l8reg-success {
+    margin: 0 0 21px;
+    padding: 13px 16px;
+    border-left: 3px solid #476b50;
+    color: #294932;
+    background: #f1f7f2;
+    font-size: 12px;
+  }
+
+  .l8reg-success p {
+    margin: 0 0 4px;
+  }
+
+  .l8reg-success a {
+    color: inherit;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .l8reg-rewards {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 27px 27px 24px;
+    border: 1px solid var(--l8reg-line);
+    background: #f7f4f1 !important;
+  }
+
+  .l8reg-rewards-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--l8reg-accent);
+    font-size: 10px;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 400 !important;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+  }
+
+  .l8reg-rewards-heading h2 {
+    margin: 0;
+    color: var(--l8reg-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 400 !important;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .l8reg-rewards-heading p {
+    margin: 10px 0 0;
+    color: var(--l8reg-muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .l8reg-benefits {
+    margin-top: 20px;
+  }
+
+  .l8reg-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 13px 0;
+    border-top: 1px solid var(--l8reg-line);
+  }
+
+  .l8reg-benefit-icon {
+    display: grid;
+    flex: 0 0 39px;
+    width: 39px;
+    height: 39px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--l8reg-accent);
+    background: #ffffff;
+  }
+
+  .l8reg-benefit-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .l8reg-benefit h3 {
+    margin: 1px 0 3px;
+    color: var(--l8reg-ink);
+    font-size: 13px;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 400 !important;
+    line-height: 1.3;
+  }
+
+  .l8reg-benefit p {
+    margin: 0;
+    color: var(--l8reg-muted);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .l8reg-benefit--value p {
+    color: #4d4946;
+  }
+
+  .l8reg-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .l8reg-perks span {
+    padding: 6px 9px;
+    color: #5f5f5f;
+    background: #ffffff;
+    font-size: 9px;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+  }
+
+  .l8reg-rewards-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 0;
+    color: var(--l8reg-ink);
+    border-bottom: 1px solid transparent;
+    font-size: 10px;
+    font-family: "Poppins", Arial, Helvetica, sans-serif;
+    font-weight: 400 !important;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .l8reg-rewards-link:hover {
+    color: var(--l8reg-ink);
+    border-bottom-color: currentColor;
+  }
+
+  @media (max-width: 900px) {
+    .l8reg-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 310px);
+      gap: 34px;
+    }
+
+    .l8reg-rewards {
+      padding-right: 23px;
+      padding-left: 23px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .l8reg-section {
+      padding: 34px 0 42px;
+    }
+
+    .l8reg-container {
+      width: calc(100% - 32px);
+    }
+
+    .l8reg-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .l8reg-form-panel {
+      max-width: none;
+    }
+
+    .l8reg-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .l8reg-title {
+      font-size: 36px;
+    }
+
+    .l8reg-intro {
+      margin-right: auto;
+      margin-left: auto;
+      font-size: 12px;
+    }
+
+    .l8reg-field {
+      margin-bottom: 17px;
+    }
+
+    .l8reg-field input {
+      height: 48px;
+    }
+
+    .l8reg-submit {
+      min-height: 50px;
+    }
+
+    .l8reg-rewards {
+      padding: 25px 20px 23px;
+    }
+
+    .l8reg-rewards-heading h2 {
+      font-size: 23px;
+    }
+
+    .l8reg-benefits {
+      margin-top: 18px;
+    }
+
+    .l8reg-benefit {
+      padding: 13px 0;
+    }
+
+    .l8reg-rewards-link {
+      margin-top: 15px;
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .l8reg-container {
+      width: calc(100% - 24px);
+    }
+
+    .l8reg-title {
+      font-size: 33px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .l8reg-field input,
+    .l8reg-submit {
+      transition: none;
+    }
+
+    .l8reg-submit.is-loading .l8reg-submit-spinner {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var section = document.querySelector(".l8reg-section");
+    if (!section) return;
+
+    var form = section.querySelector("#l8reg-create-customer");
+    if (!form) return;
+
+    /* Use custom inline messages when JavaScript is available. */
+    form.noValidate = true;
+
+    var email = form.querySelector("#l8reg-email");
+    var password = form.querySelector("#l8reg-password");
+    var emailError = form.querySelector("#l8reg-email-error");
+    var passwordError = form.querySelector("#l8reg-password-error");
+    var passwordToggle = form.querySelector(".l8reg-password-toggle");
+    var passwordToggleText = form.querySelector(
+      ".l8reg-password-toggle-text"
+    );
+    var submit = form.querySelector(".l8reg-submit");
+    var submitLabel = form.querySelector(".l8reg-submit-label");
+    var submitLive = form.querySelector(".l8reg-sr-only");
+    var clientFormError = form.querySelector("#l8reg-client-form-error");
+    var serverErrors = form.querySelector(".l8reg-errors");
+    var loadingTimer;
+
+    if (serverErrors) {
+      window.requestAnimationFrame(function () {
+        serverErrors.focus();
+      });
+    }
+
+    function setFieldError(input, errorElement, message) {
+      if (!input || !errorElement) return;
+      input.setAttribute("aria-invalid", "true");
+      input.closest(".l8reg-field").classList.add("l8reg-field--error");
+      errorElement.textContent = message;
+      errorElement.hidden = false;
+    }
+
+    function clearFieldError(input, errorElement) {
+      if (!input || !errorElement) return;
+      input.setAttribute("aria-invalid", "false");
+      input.closest(".l8reg-field").classList.remove("l8reg-field--error");
+      errorElement.hidden = true;
+      errorElement.textContent = "";
+    }
+
+    function setLoading(isLoading) {
+      if (!submit || !submitLabel) return;
+      submit.disabled = isLoading;
+      submit.classList.toggle("is-loading", isLoading);
+      submit.setAttribute("aria-busy", isLoading ? "true" : "false");
+      submitLabel.textContent = isLoading ? "Creating Account" : "Create Account";
+      if (submitLive) {
+        submitLive.textContent = isLoading
+          ? "Creating your account. Please wait."
+          : "";
+      }
+    }
+
+    if (passwordToggle && password) {
+      passwordToggle.addEventListener("click", function () {
+        /* PageFly may run the inline handler while delaying this script. */
+        if (passwordToggle.getAttribute("data-l8-inline-handled") === "true") {
+          passwordToggle.removeAttribute("data-l8-inline-handled");
+          return;
+        }
+
+        var shouldShow = password.type === "password";
+        password.type = shouldShow ? "text" : "password";
+        passwordToggle.setAttribute("aria-pressed", shouldShow ? "true" : "false");
+        passwordToggle.setAttribute(
+          "aria-label",
+          shouldShow ? "Hide password" : "Show password"
+        );
+        passwordToggleText.textContent = shouldShow ? "Hide" : "Show";
+        password.focus();
+      });
+    }
+
+    if (email) {
+      email.addEventListener("input", function () {
+        if (email.validity.valid) clearFieldError(email, emailError);
+      });
+    }
+
+    if (password) {
+      password.addEventListener("input", function () {
+        if (password.value.length >= 5) {
+          clearFieldError(password, passwordError);
+        }
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      var firstInvalidField = null;
+
+      if (clientFormError) clientFormError.hidden = true;
+
+      if (!email.value.trim() || email.validity.typeMismatch) {
+        event.preventDefault();
+        setFieldError(email, emailError, "Enter a valid email address.");
+        firstInvalidField = email;
+      }
+
+      if (!password.value || password.value.length < 5) {
+        event.preventDefault();
+        setFieldError(
+          password,
+          passwordError,
+          "Password must contain at least 5 characters."
+        );
+        if (!firstInvalidField) firstInvalidField = password;
+      }
+
+      if (firstInvalidField) {
+        firstInvalidField.focus();
+        return;
+      }
+
+      setLoading(true);
+
+      loadingTimer = window.setTimeout(function () {
+        setLoading(false);
+        if (clientFormError) {
+          clientFormError.hidden = false;
+          clientFormError.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 20000);
+    });
+
+    window.addEventListener("pageshow", function () {
+      window.clearTimeout(loadingTimer);
+      setLoading(false);
+    });
+  })();
+</script>

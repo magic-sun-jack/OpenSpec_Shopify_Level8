@@ -1,0 +1,51 @@
+/* Elevate AB Custom Code — paste into CSS field (Variation) */
+/* Target pathnames: /products/* */
+
+.eab-pdp-atc-trust-text-wrap {
+  margin-top: 10px;
+}
+
+.eab-pdp-atc-trust-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #666;
+}
+
+.eab-pdp-atc-trust-text--mobile {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.eab-pdp-atc-trust-text--desktop {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .eab-pdp-atc-trust-text--desktop {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .eab-pdp-atc-trust-text--mobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1279px) {
+  .eab-pdp-atc-trust-text--mobile {
+    display: block;
+  }
+
+  .eab-pdp-atc-trust-text--desktop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .eab-pdp-atc-trust-text--mobile {
+    white-space: normal;
+  }
+}
